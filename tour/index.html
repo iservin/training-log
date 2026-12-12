@@ -1,0 +1,277 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Servin’ the Gains · Tour</title><meta name="description" content="A quick look at Servin’ the Gains, a set-by-set training log with progression coaching."><meta name="theme-color" content="#0b0c0e"><link rel="manifest" href="../manifest.webmanifest"><link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32.png"><link rel="apple-touch-icon" href="../icons/apple-touch-icon.png"><script>window.STG_TOUR_APP="../";</script><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}</style></head><body>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
+<style>
+:root{
+  --bg:#0b0c0e; --deck:#111214; --sheet:rgba(28,28,30,.95); --line:rgba(255,255,255,.14);
+  --fg:#f5f5f7; --mu:#b8bcc4; --dim:#8b909a;
+  --orange:#FF9F0A; --teal:#40C8E0; --blue:#0A84FF; --purple:#BF5AF2; --gold:#FFD60A; --ink:#1a1000;
+  --acc:var(--orange);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden;overscroll-behavior:none}
+.wrap{height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));display:flex;align-items:center;justify-content:center;gap:22px}
+.deck{position:relative;width:100%;height:100%;overflow:hidden;background:var(--deck);touch-action:pan-y;user-select:none;-webkit-user-select:none}
+@media (min-width:600px) and (min-height:640px){
+  .deck{width:min(430px,calc((100dvh - 48px)*0.5));height:min(932px,calc(100dvh - 48px));border-radius:30px;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.08)}
+}
+/* progress */
+.bars{position:absolute;left:12px;right:12px;top:10px;display:flex;gap:4px;z-index:20;pointer-events:none}
+.bars i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.25);overflow:hidden}
+.bars i b{display:block;height:100%;width:0;background:#fff;transition:width .3s}
+.bars i.done b{width:100%}
+/* cards */
+.card{position:absolute;inset:0;opacity:0;visibility:hidden;transform:translateX(24%);transition:opacity .35s ease,transform .35s ease,visibility 0s linear .35s}
+.card.past{transform:translateX(-24%)}
+.shotcard{background:#000}
+.card.on{opacity:1;visibility:visible;transform:none;transition:opacity .35s ease,transform .35s ease,visibility 0s}
+@media (prefers-reduced-motion:reduce){.card,.card.past{transform:none}}
+/* screenshot stage, laid out in 390 x 844 app points and scaled to the card width */
+.stage{position:absolute;left:0;top:0;width:390px;height:844px;transform-origin:0 0;will-change:transform;transition:transform .35s ease}
+.stage>img.shot{position:absolute;inset:0;width:390px;height:844px;display:block}
+.ring{position:absolute;border-radius:14px;box-shadow:0 0 0 3px var(--acc),0 0 0 3000px rgba(0,0,0,.58);pointer-events:none}
+.ring::after{content:"";position:absolute;inset:-3px;border-radius:16px;box-shadow:0 0 0 0 var(--acc);animation:pulse 2.2s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--acc) 70%,transparent)}70%{box-shadow:0 0 0 12px transparent}100%{box-shadow:0 0 0 0 transparent}}
+@media (prefers-reduced-motion:reduce){.ring::after{animation:none}}
+.over{position:absolute;border-radius:12px;background:#eef0f3;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.over img{width:100%;height:100%;object-fit:contain}
+.topfade{position:absolute;left:0;right:0;top:0;height:64px;background:linear-gradient(rgba(0,0,0,.55),transparent);pointer-events:none}
+/* caption sheet */
+.sheet{position:absolute;left:10px;right:10px;bottom:10px;z-index:10;border-radius:24px;background:var(--sheet);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:18px 18px 14px;display:flex;flex-direction:column;gap:9px;box-shadow:0 -12px 40px rgba(0,0,0,.5);user-select:text;-webkit-user-select:text}
+.kick{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
+.sheet h2{margin:0;font-size:23px;line-height:1.15;font-weight:800;letter-spacing:-.01em;text-wrap:balance}
+.sheet p{margin:0;font-size:15px;line-height:1.45;color:var(--mu)}
+.pro{border:1px solid var(--line);border-radius:14px}
+.pro button{all:unset;cursor:pointer;display:flex;align-items:center;gap:9px;width:100%;box-sizing:border-box;padding:10px 12px;font-size:13.5px;font-weight:600;color:var(--fg)}
+.pro button:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:12px}
+.pro .pm{display:inline-flex;width:19px;height:19px;border-radius:50%;border:1.5px solid currentColor;align-items:center;justify-content:center;font-size:12px;line-height:1;flex:none}
+.pro .pb{display:none;padding:0 12px 11px;font-size:13.5px;line-height:1.45;color:var(--mu)}
+.pro.open .pb{display:block}
+.foot{display:flex;justify-content:space-between;align-items:center;margin-top:3px}
+.count{font-size:12px;color:var(--dim)}
+.foot .btn.ghost{padding:10px 16px}
+.btn{all:unset;cursor:pointer;font-size:14.5px;font-weight:700;padding:10px 20px;border-radius:999px;background:var(--acc);color:var(--ink);text-align:center}
+.btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.btn.ghost{background:transparent;color:var(--fg);box-shadow:inset 0 0 0 1.5px var(--line)}
+/* cover and finale */
+.hero{position:absolute;inset:0;display:flex;flex-direction:column;padding:46px 24px 26px;gap:14px;overflow:hidden}
+.glow{position:absolute;inset:0;background:radial-gradient(120% 70% at 70% 18%,rgba(255,159,10,.28),transparent 60%),radial-gradient(90% 60% at 0% 100%,rgba(10,132,255,.12),transparent 60%);pointer-events:none}
+.reel{position:relative;flex:1 1 auto;min-height:170px;display:flex;align-items:center;justify-content:center}
+.disc{position:relative;height:100%;max-height:300px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 38%,#FFC266,#FF8A00 72%);box-shadow:0 20px 60px rgba(255,138,0,.25)}
+.disc img{position:absolute;left:8%;top:6%;width:84%;height:88%;object-fit:contain;opacity:0;transition:opacity .45s}
+.disc img.on{opacity:1}
+.tag{position:absolute;left:50%;bottom:-4px;transform:translateX(-50%);font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:6px 14px;border-radius:999px;background:#111214;color:var(--fg);box-shadow:0 0 0 1.5px rgba(255,255,255,.18)}
+.word{font-size:40px;font-weight:800;letter-spacing:-.02em;line-height:1.02;margin:0}
+.word span{color:var(--orange)}
+.pitch{font-size:20px;font-weight:650;line-height:1.3;margin:0;text-wrap:balance}
+.sub{font-size:15px;line-height:1.5;color:var(--mu);margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chips span{font-size:12.5px;font-weight:600;padding:6px 11px;border-radius:999px;background:rgba(255,255,255,.08);color:var(--fg)}
+.row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.hint{font-size:12.5px;color:var(--dim)}
+.steps{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:9px}
+.steps li{display:flex;gap:11px;align-items:flex-start;font-size:15px;line-height:1.4}
+.steps b{flex:none;width:24px;height:24px;border-radius:50%;background:rgba(255,159,10,.18);color:var(--orange);display:flex;align-items:center;justify-content:center;font-size:13px}
+.url{font-size:13px;color:var(--mu);word-break:break-all}
+.priv{font-size:13.5px;line-height:1.45;color:var(--mu);margin:0;padding:11px 13px;border-radius:14px;background:rgba(255,255,255,.05)}
+.fin .disc{max-height:220px}
+.fin .disc img{left:4%;top:18%;width:92%;height:64%;opacity:1}
+
+/* style A: caption on top, the real screen in a phone frame underneath, Back / Next at the bottom */
+.shotcard{background:var(--deck)}
+.shotcard .glowa{position:absolute;inset:0;background:radial-gradient(90% 50% at 50% 100%,color-mix(in srgb,var(--acc) 16%,transparent),transparent 70%);pointer-events:none}
+.cap{position:absolute;left:0;right:0;top:0;z-index:3;padding:34px 22px 0;display:flex;flex-direction:column;gap:9px;user-select:text;-webkit-user-select:text}
+.cap h2{margin:0;font-size:26px;line-height:1.12;font-weight:800;letter-spacing:-.01em;text-wrap:balance}
+.cap p{margin:0;font-size:15.5px;line-height:1.45;color:var(--mu)}
+.phone{position:absolute;left:50%;transform:translateX(-50%);background:#000;box-shadow:0 22px 60px rgba(0,0,0,.55),0 0 0 1px #2c2d31;transition:top .3s ease}
+.screen{position:relative;width:100%;height:100%;overflow:hidden;background:#000}
+.shotcard .ring{box-shadow:0 0 0 3px var(--acc),0 0 0 3000px rgba(0,0,0,.38)}
+.bar-foot{position:absolute;left:0;right:0;bottom:0;z-index:4;display:flex;justify-content:space-between;align-items:center;padding:34px 16px 14px;background:linear-gradient(transparent,var(--deck) 46%)}
+.skip{all:unset;cursor:pointer;position:absolute;top:22px;right:14px;z-index:21;font-size:13px;font-weight:600;color:var(--mu);padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.06)}
+.skip:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.card .cap{padding-right:64px}
+/* desktop arrows */
+.nav{all:unset;cursor:pointer;width:48px;height:48px;border-radius:50%;display:none;align-items:center;justify-content:center;background:rgba(255,255,255,.08);color:var(--fg);font-size:22px;flex:none}
+.nav:hover{background:rgba(255,255,255,.14)}
+.nav:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+.nav[disabled]{opacity:.25;cursor:default}
+@media (min-width:600px) and (min-height:640px){.nav{display:flex}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+
+<div class="wrap">
+  <button class="nav" id="prev" aria-label="Previous card">←</button>
+  <div class="deck" id="deck" role="region" aria-roledescription="carousel" aria-label="Servin’ the Gains tour">
+    <div class="bars" id="bars" aria-hidden="true"></div>
+
+    <section class="card" style="--acc:var(--orange)" aria-label="1 of 10">
+      <div class="glow"></div>
+      <div class="hero">
+        <div class="reel">
+          <div class="disc" id="reel">
+            <img data-anim="img/back-squat.webp" data-still="img/back-squat.still.webp" data-tag="Lift" alt="The app’s avatar doing a back squat">
+            <img data-anim="img/pull-up.webp" data-still="img/pull-up.still.webp" data-tag="Pull" alt="The avatar doing a pull-up">
+            <img data-anim="img/running.webp" data-still="img/running.still.webp" data-tag="Run" alt="The avatar running">
+            <img data-anim="img/pistol-squat.webp" data-still="img/pistol-squat.still.webp" data-tag="Skill" alt="The avatar doing a pistol squat">
+            <span class="tag" id="reeltag">Lift</span>
+          </div>
+        </div>
+        <h1 class="word">Servin<span>’</span> the Gains</h1>
+        <p class="pitch">Your gym plan, coached set by set.</p>
+        <p class="sub">Pick a program or build your own. The app logs every set, tracks your progress and tells you what to do next.</p>
+        <div class="chips"><span>Weights</span><span>Bodyweight</span><span>Running</span><span>Beginner to advanced</span></div>
+        <div class="row"><button class="btn" data-next>Take the tour</button><span class="hint">10 quick cards · about a minute</span></div>
+      </div>
+    </section>
+  </div>
+  <button class="nav" id="next" aria-label="Next card">→</button>
+</div>
+<p class="sr" id="live" aria-live="polite"></p>
+
+<script>
+(function(){
+var TRY='https://iservin.github.io/training-log/';
+/* In the GitHub bundle the tour lives in tour/ and the app one folder up; build_github.py sets window.STG_TOUR_APP='../'.
+   Anywhere else (this review copy) the buttons open the GitHub version in a new tab. */
+var APP=window.STG_TOUR_APP||null;
+function startApp(){ try{ localStorage.setItem('stg.tourSeen','1'); }catch(e){} if(APP){ location.href=APP; } else { window.open(TRY,'_blank','noopener'); } }
+var C={orange:'var(--orange)',teal:'var(--teal)',blue:'var(--blue)',purple:'var(--purple)',gold:'var(--gold)'};
+/* Screens are 390 x 844 app points. ring = [x, y, w, h] in those points. */
+var CARDS=[
+ {acc:C.orange, kick:'Programs', img:'start-pick', ring:[8,368,374,56],
+  h:'Start in a minute', p:'Pick a ready-made program, from a 3-day beginner plan to a 6-day split. You can change any of it later.',
+  pro:'Programs run as blocks with a week count, deloads and goals. Templates come with rep ranges, RIR targets and double progression built in.'},
+ {acc:C.orange, kick:'Programs', img:'build-1', ring:[10,490,370,228],
+  h:'Or let it build one for you', p:'Choose a split, how long you have and what you’re after. It builds the week from the equipment in your gym.',
+  pro:'Then make it yours: sets, rep range and RIR for every slot, supersets and intensity techniques, an avoid list, and a report of each routine’s weekly sets per muscle.'},
+ {acc:C.orange, kick:'Workout', img:'live', ring:[300,284,74,124],
+  h:'Log a set in one tap', p:'Weights and reps come filled in from last time. Tick the box and the rest timer starts on its own.',
+  pro:'RIR targets on every set, warm-up sets, supersets, and a session clock that says if you’re ahead of or behind your planned time.'},
+ {acc:C.teal, kick:'Progression', img:'ex-bench', ring:[14,182,362,124],
+  h:'It tells you when to go heavier', p:'Hit the top of your rep range on every set and it says so, with the exact weight to load next time. Stuck? It tells you that too, and what to try.',
+  pro:'Double progression with RIR, stall detection with a plan to break through, and an estimated 1RM trend line for every lift.'},
+ {acc:C.gold, kick:'Personal records', img:'done', ring:[14,534,362,232],
+  h:'Celebrate every PR', p:'Beat your best and a gold crown lands on that set. Finish a workout and the highlights are waiting.',
+  pro:'PRs by estimated 1RM, heaviest weight and most reps on bodyweight moves. Set a goal for any lift and see the date you’re on track to hit it.'},
+ {acc:C.purple, kick:'History', img:'history', ring:[14,368,362,256],
+  h:'Weights, bodyweight or running', p:'Log lifting, bodyweight moves, runs and intervals in one place. Every workout lands in your history.',
+  pro:'Time and distance tracking, conditioning minutes by kind, a consistency calendar, and filters for routine, type and PRs.'},
+ {acc:C.blue, kick:'Analyze', img:'analyze-muscles', ring:[14,284,362,252],
+  h:'See every muscle you trained', p:'The body map lights up where the work went, so you can spot what you’re skipping.',
+  pro:'Sets per muscle against your plan, direct and indirect work, frequency, push:pull balance, time and adherence.'},
+ {acc:C.teal, kick:'Exercises', img:'ex-squat-about', ring:[19,187.5,351.5,351], over:{x:19,y:187.5,w:351.5,h:351,anim:'img/back-squat.webp',still:'img/back-squat.still.webp',alt:'Animated back squat guide'},
+  h:'Learn every move', p:'Not sure how an exercise goes? Over 370 of them show a short animation with step-by-step cues.',
+  pro:'640 movements, each with its muscle map and equipment variants, tracked separately per equipment.'}
+];
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var deck=document.getElementById('deck'), bars=document.getElementById('bars');
+function el(t,a,html){var e=document.createElement(t); for(var k in a) e.setAttribute(k,a[k]); if(html!=null) e.innerHTML=html; return e;}
+function esc(s){return s.replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});}
+var N=CARDS.length+2;
+
+CARDS.forEach(function(c,k){
+  var i=k+2;
+  var s=el('section',{'class':'card shotcard','aria-label':i+' of '+N,style:'--acc:'+c.acc});
+  s.appendChild(el('div',{'class':'glowa'}));
+  var cap=el('div',{'class':'cap'});
+  cap.innerHTML='<div class="kick">'+esc(c.kick)+'</div><h2>'+esc(c.h)+'</h2><p>'+esc(c.p)+'</p>'+
+    '<div class="pro"><button type="button" aria-expanded="false"><span class="pm" aria-hidden="true">+</span>For experienced lifters</button><div class="pb">'+esc(c.pro)+'</div></div>';
+  var ph=el('div',{'class':'phone'}), sc=el('div',{'class':'screen'}), st=el('div',{'class':'stage'});
+  st.appendChild(el('img',{'class':'shot',src:'img/'+c.img+'.webp',alt:'',draggable:'false',loading:k<2?'eager':'lazy',decoding:'async'}));
+  if(c.over){ var o=c.over, ov=el('div',{'class':'over',style:'left:'+o.x+'px;top:'+o.y+'px;width:'+o.w+'px;height:'+o.h+'px'});
+    ov.appendChild(el('img',{src:reduce?o.still:o.anim,alt:o.alt,draggable:'false'})); st.appendChild(ov); }
+  var r=c.ring; st.appendChild(el('div',{'class':'ring',style:'left:'+r[0]+'px;top:'+r[1]+'px;width:'+r[2]+'px;height:'+r[3]+'px'}));
+  sc.appendChild(st); ph.appendChild(sc);
+  var ft=el('div',{'class':'bar-foot'});
+  ft.innerHTML='<button class="btn ghost" data-prev>Back</button><span class="count">'+i+' of '+N+'</span><button class="btn" data-next>Next</button>';
+  s.appendChild(cap); s.appendChild(ph); s.appendChild(ft);
+  s._c=c; s._stage=st; s._cap=cap; s._phone=ph; s._screen=sc; s._foot=ft;
+  deck.appendChild(s);
+});
+
+/* finale */
+var fin=el('section',{'class':'card fin','aria-label':N+' of '+N,style:'--acc:var(--orange)'});
+fin.innerHTML='<div class="glow"></div><div class="hero">'+
+  '<div class="reel"><div class="disc"><img src="'+(reduce?'img/one-arm-push-up.still.webp':'img/one-arm-push-up.webp')+'" alt="The avatar doing a one-arm push-up" draggable="false"></div></div>'+
+  '<h2 class="word">Your turn</h2>'+
+  '<p class="sub">Built for your first day at the gym and for year ten.</p>'+
+  '<ol class="steps"><li><b>1</b><span>Add it to your Home Screen (on iPhone: Share, then Add to Home Screen).</span></li><li><b>2</b><span>Pick a program, or build your own.</span></li><li><b>3</b><span>Start your first workout.</span></li></ol>'+
+  '<p class="priv">Your log stays on your phone, works offline at the gym, and backs up to a file whenever you like.</p>'+
+  '<div class="row"><button class="btn" data-start>Start training</button><button class="btn ghost" data-prev>Back</button></div></div>';
+deck.appendChild(fin);
+
+var cards=[].slice.call(deck.querySelectorAll('.card'));
+cards.slice(0,-1).forEach(function(c){ var b=el('button',{'class':'skip',type:'button','data-start':''},'Skip'); c.appendChild(b); });
+cards.forEach(function(){ var b=el('i'); b.appendChild(el('b')); bars.appendChild(b); });
+var barEls=[].slice.call(bars.children), cur=0, live=document.getElementById('live');
+
+/* style A layout: the caption sets where the phone starts; the phone runs off the bottom under the footer.
+   The screen scrolls so the ring sits in the visible part of the phone. */
+function layout(card){
+  var c=card._c; if(!c) return;
+  var W=deck.clientWidth, H=deck.clientHeight;
+  var capH=card._cap.offsetHeight, footH=card._foot.offsetHeight;
+  var pw=Math.round(Math.min(W-64,300)), pad=Math.round(pw*0.03), top=capH+16;
+  var ph=card._phone; ph.style.width=pw+'px'; ph.style.top=top+'px'; ph.style.height=(H-top+60)+'px'; ph.style.padding=pad+'px';
+  ph.style.borderRadius=Math.round(pw*0.13)+'px'; card._screen.style.borderRadius=Math.round(pw*0.105)+'px';
+  var sw=pw-2*pad, s=sw/390, vis=Math.max(80,H-footH+10-top-pad), r=c.ring, rh=r[3]*s;
+  var ty=Math.max(0,(vis-rh)/2)-r[1]*s;
+  ty=Math.max(Math.min(ty,0),Math.min(0,vis-844*s));
+  card._stage.style.transform='translateY('+ty.toFixed(1)+'px) scale('+s.toFixed(4)+')';
+}
+function layoutAll(){ cards.forEach(layout); }
+
+function show(i){
+  i=Math.max(0,Math.min(N-1,i)); cur=i;
+  cards.forEach(function(c,k){ c.classList.toggle('on',k===i); c.classList.toggle('past',k<i); c.setAttribute('aria-hidden',k===i?'false':'true'); c.inert=k!==i; });
+  barEls.forEach(function(b,k){ b.classList.toggle('done',k<=i); });
+  document.getElementById('prev').disabled=i===0; document.getElementById('next').disabled=i===N-1;
+  var h=cards[i].querySelector('h1,h2'); live.textContent=(i+1)+' of '+N+': '+(h?h.textContent:'');
+  layout(cards[i]);
+}
+function go(d){ show(cur+d); }
+
+deck.addEventListener('click',function(e){
+  var t=e.target;
+  if(t.closest('[data-next]')){ go(1); return; }
+  if(t.closest('[data-prev]')){ go(-1); return; }
+  if(t.closest('[data-start]')){ startApp(); return; }
+  var pb=t.closest('.pro button');
+  if(pb){ var pro=pb.parentNode, open=!pro.classList.contains('open'); pro.classList.toggle('open',open); pb.setAttribute('aria-expanded',open); pb.querySelector('.pm').textContent=open?'–':'+'; layout(pro.closest('.card')); return; }
+});
+/* swipe left or right anywhere; taps never change the card */
+var sx=0, sy=0, st0=0, down=false;
+deck.addEventListener('pointerdown',function(e){ down=true; sx=e.clientX; sy=e.clientY; st0=Date.now(); });
+deck.addEventListener('pointerup',function(e){
+  if(!down) return; down=false;
+  var dx=e.clientX-sx, dy=e.clientY-sy;
+  if(Math.abs(dx)>45 && Math.abs(dx)>Math.abs(dy)*1.2){ go(dx<0?1:-1); return; }
+});
+deck.addEventListener('pointercancel',function(){ down=false; });
+document.getElementById('prev').addEventListener('click',function(){ go(-1); });
+document.getElementById('next').addEventListener('click',function(){ go(1); });
+document.addEventListener('keydown',function(e){
+  if(e.key==='ArrowRight'||e.key==='PageDown'){ go(1); e.preventDefault(); }
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){ go(-1); e.preventDefault(); }
+  else if(e.key==='Home'){ show(0); } else if(e.key==='End'){ show(N-1); }
+});
+window.addEventListener('resize',layoutAll);
+
+/* cover reel */
+var reel=document.getElementById('reel'), imgs=[].slice.call(reel.querySelectorAll('img')), tag=document.getElementById('reeltag'), ri=0;
+imgs.forEach(function(im){ im.src=reduce?im.dataset.still:im.dataset.anim; im.draggable=false; });
+function reelShow(k){ imgs.forEach(function(im,j){ im.classList.toggle('on',j===k); }); tag.textContent=imgs[k].dataset.tag; }
+reelShow(0);
+setInterval(function(){ if(cur!==0||document.hidden) return; ri=(ri+1)%imgs.length; reelShow(ri); }, reduce?3200:2600);
+
+layoutAll(); show(0);
+window.addEventListener('load',layoutAll);
+})();
+</script>
+
+<script>if("serviceWorker" in navigator&&location.protocol!=="file:"){addEventListener("load",function(){navigator.serviceWorker.register("../sw.js",{scope:"../"}).catch(function(){})})}</script>
+</body></html>

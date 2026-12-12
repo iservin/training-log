@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Servin’ the Gains</title><meta name="description" content="A set-by-set training log with progression coaching."><meta name="theme-color" content="#0c0f13" media="(prefers-color-scheme: dark)"><meta name="theme-color" content="#f3f5f7" media="(prefers-color-scheme: light)"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Servin’ Gains"><meta name="apple-mobile-web-app-status-bar-style" content="default"><script>window.STG_PUBLIC=true;</script><style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Servin’ the Gains</title><meta name="description" content="A set-by-set training log with progression coaching."><meta name="theme-color" content="#0c0f13" media="(prefers-color-scheme: dark)"><meta name="theme-color" content="#f3f5f7" media="(prefers-color-scheme: light)"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Servin’ Gains"><meta name="apple-mobile-web-app-status-bar-style" content="default"><script>window.STG_PUBLIC=true;(function(){try{if(location.protocol==="file:"||/[?&]app\b/.test(location.search))return;if((window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone)return;if(localStorage.getItem("stg.tourSeen"))return;for(var i=0;i<localStorage.length;i++){if((localStorage.key(i)||"").indexOf("p7v2.")===0){localStorage.setItem("stg.tourSeen","1");return;}}location.replace("tour/");}catch(e){}})();</script><style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2019,6 +2019,17 @@ svg.lc .goallab{fill:var(--warn-ink);font-size:11px;font-weight:600}
 .anviz .rlg3 .rlegend{height:20px;margin:0;align-items:center;justify-content:center;flex-wrap:nowrap}
 .anviz .rlg3 .lgr3{font-size:11px;line-height:14px;color:var(--ink-3);text-align:center;margin:0}
 .anviz .rlg3 .lgr3 .sw.plan{display:inline-block;width:14px;height:9px;border-radius:2px;margin-right:5px;vertical-align:-1px;border:1.6px dashed var(--ink-3)}
+/* v37.0 (G4): 3D exercise guides in the About tab and picker thumbnails */
+.guide3d{margin:2px 0 12px}
+.gtile{position:relative;width:100%;max-width:360px;aspect-ratio:1;margin:0 auto;background:#eef0f3;border:1px solid var(--line);border-radius:14px;overflow:hidden;-webkit-tap-highlight-color:transparent}
+.gtile.gplay{cursor:pointer}.gtile:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.gbox{position:absolute;inset:0;display:grid;place-items:center}.gimg{display:block;object-fit:contain;max-width:none}
+.gpause{position:absolute;left:10px;top:10px;padding:3px 8px;border-radius:999px;background:rgba(20,24,32,.72);color:#fff;font:600 11.5px/1.4 Inter,system-ui,sans-serif;opacity:0;transition:opacity .15s;pointer-events:none}
+.gtile.gpaused .gpause{opacity:1}.gcap{text-align:center;font-size:12.5px;color:var(--ink-3);margin-top:6px;min-height:1.3em}
+.picklist .gthumb{width:40px;height:40px;flex:none;object-fit:contain;border-radius:8px;background:#eef0f3}.picklist .gthumb.gnone{background:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .picklist img.gthumb{filter:brightness(.88)}}:root[data-theme="dark"] .picklist img.gthumb{filter:brightness(.88)}
+@supports not (aspect-ratio:1){.gtile{height:0;padding-top:100%}}
+@media (prefers-reduced-motion:reduce){.gpause{transition:none}}
 </style>
 <script>(function(){try{var c=JSON.parse(localStorage.getItem("p7v2.themeC")||"null");if(!c)return;var d=matchMedia("(prefers-color-scheme: dark)").matches,v=d?c.d:c.l,s=document.documentElement.style;for(var k in v)s.setProperty(k,v[k]);(c.h||[]).forEach(function(x,i){s.setProperty("--heat-"+(i+1),x)});if(c.ink)s.setProperty("--heat-ink",c.ink)}catch(e){}})();</script>
 <div id="root"></div>
@@ -3205,6 +3216,7 @@ root.AvatarMap = { version: VERSION, figure: figure, svg: svg, MUSCLES: MU.list.
 
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
+<script>window.GUIDES={"v":2,"base":"g15/","tile":600,"list":{"snatch":{"name":"Snatch","w":752,"h":724,"file":"snatch.webp","still":"snatch.still.webp","thumb":"snatch.thumb.webp","si":8,"durs":[1200,260,107,60,170,77,60,180,1283,747,900,560],"phases":["Setup","First pull","Transition","Second pull","Second pull","Turnover","Turnover","Turnover","Catch","Recovery","Recovery","Lockout"]},"clean-and-jerk":{"name":"Clean and Jerk","w":752,"h":738,"file":"clean-and-jerk.webp","still":"clean-and-jerk.still.webp","thumb":"clean-and-jerk.thumb.webp","si":10,"durs":[1200,400,200,120,120,1077,650,2173,210,160,2390,560],"phases":["Setup","First pull","Second pull","Turnover","Turnover","Catch","Recovery","Recovery","Dip","Split","Split","Lockout"]},"power-snatch":{"name":"Power Snatch","w":752,"h":724,"file":"power-snatch.webp","still":"power-snatch.still.webp","thumb":"power-snatch.thumb.webp","si":7,"durs":[817,383,300,120,150,120,160,220,580,320,900,560],"phases":["Setup","First pull","First pull","Second pull","Second pull","Turnover","Turnover","Catch","Catch","Recovery","Recovery","Lockout"]},"power-clean":{"name":"Power Clean","w":752,"h":640,"file":"power-clean.webp","still":"power-clean.still.webp","thumb":"power-clean.thumb.webp","si":8,"durs":[833,367,267,133,150,100,60,100,767,353,700,560],"phases":["Setup","First pull","First pull","Second pull","Second pull","Turnover","Turnover","Turnover","Catch","Recovery","Recovery","Rack"]},"overhead-squat":{"name":"Overhead Squat","w":752,"h":724,"file":"overhead-squat.webp","still":"overhead-squat.still.webp","thumb":"overhead-squat.thumb.webp","si":6,"durs":[933,300,233,183,283,567,967,283,150,150,233,767],"phases":["Lockout","Descent","Descent","Descent","Descent","Bottom","Bottom","Ascent","Ascent","Lockout","Lockout","Lockout"]},"snatch-balance":{"name":"Snatch Balance","w":752,"h":722,"file":"snatch-balance.webp","still":"snatch-balance.still.webp","thumb":"snatch-balance.thumb.webp","si":6,"durs":[900,167,73,100,77,133,1350,680,1003,297,420,1180],"phases":["Set","Dip","Drop under","Drop under","Drop under","Drop under","Catch","Recovery","Recovery","Lower","Lower","Reset"]},"clean":{"name":"Clean","w":752,"h":640,"file":"clean.webp","still":"clean.still.webp","thumb":"clean.thumb.webp","si":7,"durs":[1200,267,133,83,117,120,120,1010,633,600,1337,460],"phases":["Setup","First pull","Second pull","Second pull","Turnover","Turnover","Turnover","Catch","Recovery","Recovery","Rack","Rack"]},"split-jerk":{"name":"Split Jerk","w":752,"h":738,"file":"split-jerk.webp","still":"split-jerk.still.webp","thumb":"split-jerk.thumb.webp","si":8,"durs":[320,80,67,67,60,60,73,743,533,317,797,460],"phases":["Rack","Dip","Drive","Split","Split","Split","Split","Split","Recover","Recover","Recover","Lockout"]},"back-squat":{"name":"Back Squat","w":752,"h":632,"file":"back-squat.webp","still":"back-squat.still.webp","thumb":"back-squat.thumb.webp","si":6,"durs":[733,233,183,150,233,467,633,217,117,133,183,617],"phases":["Top","Descent","Descent","Descent","Descent","Bottom","Bottom","Ascent","Ascent","Top","Top","Top"]},"deadlift":{"name":"Deadlift","w":620,"h":634,"file":"deadlift.webp","still":"deadlift.still.webp","thumb":"deadlift.thumb.webp","si":2,"durs":[867,383,200,167,150,233,617,150,133,100,217,633],"phases":["Setup","Pull","Pull","Lockout","Lockout","Lockout","Lockout","Lower","Lower","Lower","Lower","Lower"]},"overhead-press":{"name":"Overhead Press","w":752,"h":735,"file":"overhead-press.webp","still":"overhead-press.still.webp","thumb":"overhead-press.thumb.webp","si":6,"durs":[583,187,263,60,60,137,563,83,60,170,263,487],"phases":["Rack","Press","Press","Lockout","Lockout","Lockout","Lockout","Lower","Lower","Lower","Lower","Rack"]},"biceps-curl":{"name":"Biceps Curl","w":620,"h":632,"file":"biceps-curl.webp","still":"biceps-curl.still.webp","thumb":"biceps-curl.thumb.webp","si":6,"durs":[467,117,100,67,150,200,450,150,150,100,200,350],"phases":["Bottom","Curl","Curl","Curl","Curl","Squeeze","Squeeze","Lower","Lower","Lower","Lower","Bottom"]},"push-up":{"name":"Push-Up","w":588,"h":378,"file":"push-up.webp","still":"push-up.still.webp","thumb":"push-up.thumb.webp","si":5,"durs":[533,117,67,60,283,360,83,67,83,167,150],"phases":["Top","Lower","Lower","Lower","Lower","Lower","Push","Push","Push","Push","Push"]},"bench-press":{"name":"Bench Press","w":480,"h":541,"file":"bench-press.webp","still":"bench-press.still.webp","thumb":"bench-press.thumb.webp","si":6,"durs":[683,100,117,100,183,367,500,150,100,67,117,567],"phases":["Lockout","Lower","Lower","Lower","Lower","Touch","Touch","Press","Press","Lockout","Lockout","Lockout"]},"skullcrusher":{"name":"Skullcrusher","w":576,"h":554,"file":"skullcrusher.webp","still":"skullcrusher.still.webp","thumb":"skullcrusher.thumb.webp","si":6,"durs":[567,117,83,83,133,317,367,117,117,100,60,600],"phases":["Top","Lower","Lower","Lower","Lower","Bottom","Bottom","Extend","Extend","Extend","Top","Top"]},"pull-up":{"name":"Pull-Up","w":684,"h":814,"file":"pull-up.webp","still":"pull-up.still.webp","thumb":"pull-up.thumb.webp","si":6,"durs":[317,283,133,117,150,250,583,217,117,100,133,150],"phases":["Hang","Hang","Pull","Pull","Pull","Top","Top","Lower","Lower","Hang","Hang","Hang"]},"crunch":{"name":"Crunch","w":544,"h":398,"file":"crunch.webp","still":"crunch.still.webp","thumb":"crunch.thumb.webp","si":6,"durs":[250,217,100,83,117,183,567,183,100,83,100,117],"phases":["Start","Start","Curl","Curl","Curl","Squeeze","Squeeze","Lower","Lower","Start","Start","Start"]},"lateral-raise":{"name":"Lateral Raise","w":515,"h":572,"file":"lateral-raise.webp","still":"lateral-raise.still.webp","thumb":"lateral-raise.thumb.webp","si":6,"durs":[433,150,167,67,60,233,467,150,117,67,167,333],"phases":["Start","Raise","Raise","Raise","Top","Top","Top","Lower","Lower","Lower","Lower","Start"]},"front-raise":{"name":"Front Raise","w":300,"h":576,"file":"front-raise.webp","still":"front-raise.still.webp","thumb":"front-raise.thumb.webp","si":6,"durs":[450,133,100,67,117,233,450,150,117,83,167,333],"phases":["Start","Raise","Raise","Raise","Raise","Top","Top","Lower","Lower","Lower","Lower","Start"]},"chest-fly":{"name":"Chest Fly","w":522,"h":537,"file":"chest-fly.webp","still":"chest-fly.still.webp","thumb":"chest-fly.thumb.webp","si":6,"durs":[433,133,133,100,167,283,383,133,183,100,100,500],"phases":["Top","Open","Open","Open","Open","Stretch","Stretch","Squeeze","Squeeze","Squeeze","Squeeze","Squeeze"]},"farmer-carry":{"name":"Farmer Carry","w":263,"h":566,"file":"farmer-carry.webp","still":"farmer-carry.still.webp","thumb":"farmer-carry.thumb.webp","si":0,"durs":[100,67,133,83,67,110,107,67,67,67,133,120],"phases":["Left step","Left step","Left step","Right step","Right step","Right step","Right step","Right step","Right step","Right step","Left step","Left step"]},"running":{"name":"Running","w":304,"h":581,"file":"running.webp","still":"running.still.webp","thumb":"running.thumb.webp","si":6,"durs":[60,60,60,80,60,120,60,60,67,60,60,120],"phases":["Midstance","Midstance","Midstance","Midstance","Flight","Flight","Contact","Midstance","Midstance","Flight","Flight","Flight"]},"lat-pulldown":{"name":"Lat Pulldown","w":375,"h":654,"file":"lat-pulldown.webp","still":"lat-pulldown.still.webp","thumb":"lat-pulldown.thumb.webp","si":6,"durs":[483,100,133,133,133,217,583,267,133,117,100,150],"phases":["Reach","Pull","Pull","Pull","Pull","Squeeze","Squeeze","Return","Return","Reach","Reach","Reach"]},"triceps-pushdown":{"name":"Triceps Pushdown","w":357,"h":677,"file":"triceps-pushdown.webp","still":"triceps-pushdown.still.webp","thumb":"triceps-pushdown.thumb.webp","si":6,"durs":[400,133,100,67,133,167,433,150,150,117,167,283],"phases":["Start","Push","Push","Push","Push","Lockout","Lockout","Return","Return","Return","Return","Start"]},"straight-arm-pullover":{"name":"Straight-Arm Pullover","w":466,"h":714,"file":"straight-arm-pullover.webp","still":"straight-arm-pullover.still.webp","thumb":"straight-arm-pullover.thumb.webp","si":6,"durs":[800,250,200,150,200,400,783,283,183,150,250,450],"phases":["Stretch","Sweep","Sweep","Sweep","Sweep","Squeeze","Squeeze","Return","Return","Return","Return","Stretch"]},"seated-row":{"name":"Seated Row","w":524,"h":472,"file":"seated-row.webp","still":"seated-row.still.webp","thumb":"seated-row.thumb.webp","si":6,"durs":[983,167,150,400,183,417,983,433,683,150,167,483],"phases":["Reach","Row","Row","Row","Row","Squeeze","Squeeze","Return","Return","Return","Reach","Reach"]},"romanian-deadlift":{"name":"Romanian Deadlift","w":538,"h":617,"file":"romanian-deadlift.webp","still":"romanian-deadlift.still.webp","thumb":"romanian-deadlift.thumb.webp","si":5,"durs":[667,133,400,267,533,667,117,417,133,150,250,667],"phases":["Stand","Hinge","Hinge","Hinge","Tap","Tap","Drive","Drive","Drive","Stand","Stand","Stand"]},"bent-over-row":{"name":"Bent-Over Row","w":684,"h":511,"file":"bent-over-row.webp","still":"bent-over-row.still.webp","thumb":"bent-over-row.thumb.webp","si":6,"durs":[517,117,67,200,133,267,817,200,133,350,200,400],"phases":["Hang","Row","Row","Row","Row","Squeeze","Squeeze","Lower","Lower","Lower","Lower","Hang"]},"reverse-fly":{"name":"Reverse Fly","w":448,"h":487,"file":"reverse-fly.webp","still":"reverse-fly.still.webp","thumb":"reverse-fly.thumb.webp","si":5,"durs":[567,83,250,150,300,767,167,117,350,100,83,417],"phases":["Hang","Open","Open","Open","Squeeze","Squeeze","Lower","Lower","Lower","Lower","Hang","Hang"]},"reverse-lunge":{"name":"Reverse Lunge","w":309,"h":572,"file":"reverse-lunge.webp","still":"reverse-lunge.still.webp","thumb":"reverse-lunge.thumb.webp","si":6,"durs":[600,250,250,67,83,200,517,83,300,100,100,600],"phases":["Stand","Step back","Step back","Bottom","Bottom","Bottom","Bottom","Drive up","Drive up","Drive up","Stand","Stand"]},"walking":{"name":"Walking","w":229,"h":574,"file":"walking.webp","still":"walking.still.webp","thumb":"walking.thumb.webp","si":0,"durs":[117,60,150,133,60,133,117,60,150,133,60,133],"phases":["Midstance","Midstance","Midstance","Midstance","Heel strike","Heel strike","Heel strike","Midstance","Midstance","Midstance","Heel strike","Heel strike"]},"preacher-curl":{"name":"Preacher Curl","w":412,"h":465,"file":"preacher-curl.webp","still":"preacher-curl.still.webp","thumb":"preacher-curl.thumb.webp","si":5,"durs":[600,100,300,150,350,783,167,133,317,100,100,400],"phases":["Stretch","Curl","Curl","Curl","Squeeze","Squeeze","Lower","Lower","Lower","Lower","Stretch","Stretch"]},"hanging-leg-raise":{"name":"Hanging Leg Raise","w":582,"h":732,"file":"hanging-leg-raise.webp","still":"hanging-leg-raise.still.webp","thumb":"hanging-leg-raise.thumb.webp","si":6,"durs":[450,217,100,233,150,350,617,217,133,333,200,400],"phases":["Hang","Raise","Raise","Raise","Raise","Top","Top","Lower","Lower","Lower","Lower","Hang"]},"lying-leg-raise":{"name":"Lying Leg Raise","w":614,"h":386,"file":"lying-leg-raise.webp","still":"lying-leg-raise.still.webp","thumb":"lying-leg-raise.thumb.webp","si":5,"durs":[600,100,300,150,350,650,183,133,333,100,100,400],"phases":["Start","Raise","Raise","Raise","Top","Top","Lower","Lower","Lower","Lower","Start","Start"]},"single-arm-row":{"name":"Single-Arm Row","w":401,"h":416,"file":"single-arm-row.webp","still":"single-arm-row.still.webp","thumb":"single-arm-row.thumb.webp","si":6,"durs":[517,117,67,200,133,267,733,183,133,350,200,400],"phases":["Hang","Row","Row","Row","Row","Squeeze","Squeeze","Lower","Lower","Lower","Lower","Hang"]},"leg-extension":{"name":"Leg Extension","w":392,"h":456,"file":"leg-extension.webp","still":"leg-extension.still.webp","thumb":"leg-extension.thumb.webp","si":6,"durs":[600,100,300,83,83,333,800,183,150,367,183,417],"phases":["Bottom","Extend","Extend","Extend","Squeeze","Squeeze","Squeeze","Lower","Lower","Lower","Lower","Bottom"]},"lying-leg-curl":{"name":"Lying Leg Curl","w":539,"h":317,"file":"lying-leg-curl.webp","still":"lying-leg-curl.still.webp","thumb":"lying-leg-curl.thumb.webp","si":6,"durs":[617,83,83,217,167,333,733,233,533,100,100,400],"phases":["Start","Curl","Curl","Curl","Curl","Top","Top","Lower","Lower","Lower","Start","Start"]},"leg-press":{"name":"Leg Press","w":479,"h":398,"file":"leg-press.webp","still":"leg-press.still.webp","thumb":"leg-press.thumb.webp","si":5,"durs":[633,117,350,217,383,683,183,150,383,117,117,467],"phases":["Bottom","Press","Press","Press","Lockout","Lockout","Lower","Lower","Lower","Lower","Bottom","Bottom"]},"goblet-squat":{"name":"Goblet Squat","w":227,"h":580,"file":"goblet-squat.webp","still":"goblet-squat.still.webp","thumb":"goblet-squat.thumb.webp","si":6,"durs":[550,117,100,233,167,333,500,100,300,117,117,367],"phases":["Stand","Descend","Descend","Descend","Descend","Bottom","Bottom","Drive","Drive","Drive","Stand","Stand"]},"bodyweight-squat":{"name":"Bodyweight Squat","w":329,"h":578,"file":"bodyweight-squat.webp","still":"bodyweight-squat.still.webp","thumb":"bodyweight-squat.thumb.webp","si":6,"durs":[550,117,100,233,167,333,500,100,300,100,117,383],"phases":["Stand","Descend","Descend","Descend","Descend","Bottom","Bottom","Drive","Drive","Drive","Stand","Stand"]},"front-squat":{"name":"Front Squat","w":708,"h":635,"file":"front-squat.webp","still":"front-squat.still.webp","thumb":"front-squat.thumb.webp","si":6,"durs":[550,117,100,233,167,333,500,100,300,117,117,367],"phases":["Stand","Descend","Descend","Descend","Descend","Bottom","Bottom","Drive","Drive","Drive","Stand","Stand"]},"good-morning":{"name":"Good Morning","w":750,"h":649,"file":"good-morning.webp","still":"good-morning.still.webp","thumb":"good-morning.thumb.webp","si":6,"durs":[600,150,350,117,100,383,533,100,100,267,183,417],"phases":["Stand","Hinge","Hinge","Hinge","Stretch","Stretch","Stretch","Drive","Drive","Drive","Drive","Stand"]},"shrug":{"name":"Shrug","w":284,"h":574,"file":"shrug.webp","still":"shrug.still.webp","thumb":"shrug.thumb.webp","si":6,"durs":[417,60,60,133,100,200,667,117,83,233,133,267],"phases":["Start","Shrug","Shrug","Shrug","Shrug","Squeeze","Squeeze","Lower","Lower","Lower","Lower","Start"]},"standing-calf-raise":{"name":"Standing Calf Raise","w":218,"h":625,"file":"standing-calf-raise.webp","still":"standing-calf-raise.still.webp","thumb":"standing-calf-raise.thumb.webp","si":6,"durs":[550,67,67,167,117,233,750,167,100,283,167,333],"phases":["Stretch","Rise","Rise","Rise","Rise","Top","Top","Lower","Lower","Lower","Lower","Stretch"]},"sit-up":{"name":"Sit-Up","w":555,"h":413,"file":"sit-up.webp","still":"sit-up.still.webp","thumb":"sit-up.thumb.webp","si":6,"durs":[400,117,83,200,167,283,633,367,100,100,150,150],"phases":["Start","Curl up","Curl up","Curl up","Curl up","Top","Top","Lower","Lower","Start","Start","Start"]},"glute-bridge":{"name":"Glute Bridge","w":494,"h":226,"file":"glute-bridge.webp","still":"glute-bridge.still.webp","thumb":"glute-bridge.thumb.webp","si":6,"durs":[467,83,67,183,150,250,733,133,100,233,167,333],"phases":["Start","Lift","Lift","Lift","Lift","Squeeze","Squeeze","Lower","Lower","Lower","Lower","Start"]},"hip-thrust":{"name":"Hip Thrust","w":461,"h":361,"file":"hip-thrust.webp","still":"hip-thrust.still.webp","thumb":"hip-thrust.thumb.webp","si":6,"durs":[567,83,67,183,117,233,750,167,117,267,167,333],"phases":["Bottom","Drive","Drive","Drive","Drive","Lockout","Lockout","Lower","Lower","Lower","Lower","Bottom"]},"step-up":{"name":"Step-Up","w":267,"h":671,"file":"step-up.webp","still":"step-up.still.webp","thumb":"step-up.thumb.webp","si":6,"durs":[633,267,150,67,200,233,600,133,100,267,183,317],"phases":["Foot up","Drive","Drive","Drive","Drive","Stand","Stand","Step down","Step down","Step down","Step down","Foot up"]},"plank":{"name":"Plank","w":570,"h":315,"file":"plank.webp","still":"plank.still.webp","thumb":"plank.thumb.webp","si":0,"durs":[233,83,67,60,117,267,217,83,100,60,67,283],"phases":["Brace","Brace","Brace","Brace","Brace","Brace","Brace","Hold","Hold","Hold","Hold","Hold"]},"overhead-triceps-extension":{"name":"Overhead Triceps Extension","w":229,"h":584,"file":"overhead-triceps-extension.webp","still":"overhead-triceps-extension.still.webp","thumb":"overhead-triceps-extension.thumb.webp","si":6,"durs":[550,117,60,183,100,300,600,250,60,60,117,267],"phases":["Lockout","Lower","Lower","Lower","Lower","Stretch","Stretch","Extend","Extend","Lockout","Lockout","Lockout"]},"incline-curl":{"name":"Incline Curl","w":432,"h":431,"file":"incline-curl.webp","still":"incline-curl.still.webp","thumb":"incline-curl.thumb.webp","si":6,"durs":[583,100,83,233,167,283,650,167,133,350,183,317],"phases":["Stretch","Curl","Curl","Curl","Curl","Squeeze","Squeeze","Lower","Lower","Lower","Lower","Stretch"]},"incline-bench-press":{"name":"Incline Bench Press","w":460,"h":562,"file":"incline-bench-press.webp","still":"incline-bench-press.still.webp","thumb":"incline-bench-press.thumb.webp","si":6,"durs":[583,150,150,117,183,317,517,183,117,100,117,517],"phases":["Lockout","Lower","Lower","Lower","Lower","Touch","Touch","Press","Press","Lockout","Lockout","Lockout"]},"dip":{"name":"Dip","w":346,"h":640,"file":"dip.webp","still":"dip.still.webp","thumb":"dip.thumb.webp","si":6,"durs":[567,60,83,250,150,300,450,100,300,117,100,283],"phases":["Lockout","Lower","Lower","Lower","Lower","Bottom","Bottom","Press","Press","Press","Lockout","Lockout"]},"pistol-squat":{"name":"Pistol Squat","w":349,"h":570,"file":"pistol-squat.webp","still":"pistol-squat.still.webp","thumb":"pistol-squat.thumb.webp","si":6,"durs":[583,183,117,317,200,400,533,117,350,117,100,383],"phases":["Stand","Descend","Descend","Descend","Descend","Bottom","Bottom","Drive","Drive","Drive","Stand","Stand"]},"split-squat":{"name":"Split Squat","w":301,"h":543,"file":"split-squat.webp","still":"split-squat.still.webp","thumb":"split-squat.thumb.webp","si":6,"durs":[583,133,100,283,167,333,500,100,300,117,100,383],"phases":["Top","Lower","Lower","Lower","Lower","Bottom","Bottom","Drive","Drive","Drive","Top","Top"]},"kettlebell-swing":{"name":"Kettlebell Swing","w":337,"h":579,"file":"kettlebell-swing.webp","still":"kettlebell-swing.still.webp","thumb":"kettlebell-swing.thumb.webp","si":5,"durs":[167,183,60,67,183,317,100,83,60,60,67,183],"phases":["Hip snap","Hip snap","Hip snap","Float","Float","Float","Swing back","Swing back","Swing back","Swing back","Hike","Hike"]},"back-extension":{"name":"Back Extension","w":539,"h":570,"file":"back-extension.webp","still":"back-extension.still.webp","thumb":"back-extension.thumb.webp","si":0,"durs":[517,117,100,267,183,317,517,117,100,267,183,317],"phases":["Top","Lower","Lower","Lower","Lower","Stretch","Stretch","Raise","Raise","Raise","Raise","Top"]},"nordic-curl":{"name":"Nordic Hamstring Curl","w":580,"h":492,"file":"nordic-curl.webp","still":"nordic-curl.still.webp","thumb":"nordic-curl.thumb.webp","si":6,"durs":[567,317,317,300,300,600,617,133,117,333,200,400],"phases":["Kneel","Lower","Lower","Lower","Lower","Bottom","Bottom","Pull up","Pull up","Pull up","Pull up","Kneel"]},"upright-row":{"name":"Upright Row","w":750,"h":621,"file":"upright-row.webp","still":"upright-row.still.webp","thumb":"upright-row.thumb.webp","si":6,"durs":[450,60,83,183,150,200,567,333,117,100,83,150],"phases":["Start","Pull","Pull","Pull","Pull","Top","Top","Lower","Lower","Start","Start","Start"]},"high-pull":{"name":"High Pull","w":740,"h":634,"file":"high-pull.webp","still":"high-pull.still.webp","thumb":"high-pull.thumb.webp","si":5,"durs":[483,117,100,100,200,333,100,83,183,83,83,333],"phases":["Hang","Extend","Extend","Extend","Pull","Pull","Lower","Lower","Lower","Lower","Hang","Hang"]},"hammer-curl":{"name":"Hammer Curl","w":226,"h":575,"file":"hammer-curl.webp","still":"hammer-curl.still.webp","thumb":"hammer-curl.thumb.webp","si":5,"durs":[483,67,250,150,250,583,133,117,317,83,83,333],"phases":["Start","Curl","Curl","Curl","Squeeze","Squeeze","Lower","Lower","Lower","Lower","Start","Start"]},"kickback":{"name":"Kickback","w":364,"h":432,"file":"kickback.webp","still":"kickback.still.webp","thumb":"kickback.thumb.webp","si":6,"durs":[433,67,200,60,60,200,567,117,83,233,167,333],"phases":["Start","Extend","Extend","Extend","Lockout","Lockout","Lockout","Lower","Lower","Lower","Lower","Start"]},"chin-up":{"name":"Chin-Up","w":752,"h":809,"file":"chin-up.webp","still":"chin-up.still.webp","thumb":"chin-up.thumb.webp","si":8,"durs":[200,60,267,83,100,183,167,233,567,233,217,283],"phases":["Hang","Hang","Hang","Pull","Pull","Pull","Pull","Top","Top","Lower","Lower","Hang"]},"external-rotation":{"name":"External Rotation","w":392,"h":664,"file":"external-rotation.webp","still":"external-rotation.still.webp","thumb":"external-rotation.thumb.webp","si":6,"durs":[450,83,67,200,133,267,567,117,100,267,183,317],"phases":["Start","Rotate","Rotate","Rotate","Rotate","Open","Open","Return","Return","Return","Return","Start"]},"ab-wheel-rollout":{"name":"Ab Wheel Rollout","w":609,"h":368,"file":"ab-wheel-rollout.webp","still":"ab-wheel-rollout.still.webp","thumb":"ab-wheel-rollout.thumb.webp","si":6,"durs":[617,150,117,317,200,400,567,133,400,117,117,367],"phases":["Start","Roll out","Roll out","Roll out","Roll out","Extended","Extended","Pull back","Pull back","Pull back","Start","Start"]},"pallof-press":{"name":"Pallof Press","w":314,"h":654,"file":"pallof-press.webp","still":"pallof-press.still.webp","thumb":"pallof-press.thumb.webp","si":6,"durs":[500,67,233,67,60,283,883,117,67,233,133,367],"phases":["Start","Press","Press","Press","Hold","Hold","Hold","Return","Return","Return","Return","Start"]},"woodchopper":{"name":"Cable Woodchopper","w":419,"h":605,"file":"woodchopper.webp","still":"woodchopper.still.webp","thumb":"woodchopper.thumb.webp","si":6,"durs":[417,150,83,60,117,233,583,317,83,83,150,183],"phases":["Start","Chop","Chop","Chop","Chop","Finish","Finish","Return","Return","Start","Start","Start"]},"cable-crunch":{"name":"Cable Crunch","w":459,"h":649,"file":"cable-crunch.webp","still":"cable-crunch.still.webp","thumb":"cable-crunch.thumb.webp","si":6,"durs":[433,83,67,167,117,233,517,117,83,233,150,300],"phases":["Start","Crunch","Crunch","Crunch","Crunch","Squeeze","Squeeze","Return","Return","Return","Return","Start"]},"russian-twist":{"name":"Russian Twist","w":409,"h":460,"file":"russian-twist.webp","still":"russian-twist.still.webp","thumb":"russian-twist.thumb.webp","si":3,"durs":[183,60,217,333,67,200,183,60,217,333,67,200],"phases":["Left","Left","Left","Left","Centre","Centre","Centre","Right","Right","Right","Centre","Centre"]},"suitcase-carry":{"name":"Suitcase Carry","w":259,"h":575,"file":"suitcase-carry.webp","still":"suitcase-carry.still.webp","thumb":"suitcase-carry.thumb.webp","si":0,"durs":[100,67,67,67,133,127,90,67,133,67,67,137],"phases":["Left step","Left step","Left step","Left step","Right step","Right step","Right step","Right step","Right step","Left step","Left step","Left step"]},"side-plank":{"name":"Side Plank","w":614,"h":476,"file":"side-plank.webp","still":"side-plank.still.webp","thumb":"side-plank.thumb.webp","si":0,"durs":[683,133,83,200,133,267,700,167,83,60,117,300],"phases":["Hold","Reach","Reach","Reach","Reach","Arm up","Arm up","Hold","Hold","Hold","Hold","Hold"]},"standing-abduction":{"name":"Standing Abduction","w":394,"h":578,"file":"standing-abduction.webp","still":"standing-abduction.still.webp","thumb":"standing-abduction.thumb.webp","si":6,"durs":[433,67,200,67,60,233,533,100,83,233,167,333],"phases":["Start","Lift","Lift","Lift","Top","Top","Top","Lower","Lower","Lower","Lower","Start"]},"l-sit":{"name":"L-Sit","w":508,"h":462,"file":"l-sit.webp","still":"l-sit.still.webp","thumb":"l-sit.thumb.webp","si":7,"durs":[433,67,67,60,60,167,1000,533,67,83,83,233],"phases":["Sit","Press up","Press up","Press up","Press up","Press up","Press up","Hold","Sit","Sit","Sit","Sit"]},"wrist-curl":{"name":"Wrist Curl","w":514,"h":428,"file":"wrist-curl.webp","still":"wrist-curl.still.webp","thumb":"wrist-curl.thumb.webp","si":5,"durs":[433,83,233,117,233,500,100,83,217,83,100,317],"phases":["Lower","Curl","Curl","Curl","Squeeze","Squeeze","Lower","Lower","Lower","Lower","Lower","Lower"]}},"map":{"snatch":"snatch","clean-and-jerk":"clean-and-jerk","power-snatch":"power-snatch","power-clean":"power-clean","overhead-squat":"overhead-squat","snatch-balance":"snatch-balance","clean":"clean","split-jerk":"split-jerk","back-squat":"back-squat","box-squat":"back-squat","cambered-bar-squat":"back-squat","cyclist-squat":"back-squat","high-bar-squat":"back-squat","kneeling-squat":"back-squat","narrow-stance-squat":"back-squat","pause-squat":"back-squat","pin-squat":"back-squat","safety-bar-squat":"back-squat","speed-squat":"back-squat","wide-stance-squat":"back-squat","above-the-knee-rack-pull":"deadlift","axle-deadlift":"deadlift","block-pull":"deadlift","car-deadlift":"deadlift","clean-deadlift":"deadlift","deadlift":"deadlift","deficit-deadlift":"deadlift","pause-deadlift":"deadlift","rack-pull":"deadlift","rickshaw-deadlift":"deadlift","snatch-grip-deadlift":"deadlift","suitcase-deadlift":"deadlift","sumo-deadlift":"deadlift","alternating-overhead-press":"overhead-press","arnold-press":"overhead-press","behind-the-neck-press":"overhead-press","bottoms-up-press":"overhead-press","circus-dumbbell-press":"overhead-press","cuban-press":"overhead-press","landmine-jammer":"overhead-press","log-press":"overhead-press","neutral-grip-overhead-press":"overhead-press","overhead-press":"overhead-press","push-press":"overhead-press","seated-bradford-press":"overhead-press","see-saw-press":"overhead-press","single-arm-overhead-press":"overhead-press","z-press":"overhead-press","bayesian-curl":"biceps-curl","behind-the-back-cable-curl":"biceps-curl","biceps-curl":"biceps-curl","close-grip-curl":"biceps-curl","drag-curl":"biceps-curl","high-cable-curl":"biceps-curl","inner-biceps-curl":"biceps-curl","lying-cable-curl":"biceps-curl","reverse-curl":"biceps-curl","single-arm-curl":"biceps-curl","wide-grip-curl":"biceps-curl","zottman-curl":"biceps-curl","archer-push-up":"push-up","chaos-push-up":"push-up","clock-push-up":"push-up","close-grip-push-up":"push-up","decline-push-up":"push-up","depth-push-up":"push-up","diamond-push-up":"push-up","drop-push-up":"push-up","incline-push-up":"push-up","plyo-push-up":"push-up","pseudo-planche-push-up":"push-up","standard-push-up":"push-up","push-up-to-side-plank":"push-up","reverse-grip-push-up":"push-up","scapular-push-up":"push-up","single-arm-push-up":"push-up","stability-ball-push-up":"push-up","suspension-push-up":"push-up","wide-grip-push-up":"push-up","flat-press":"bench-press","board-press":"bench-press","cable-chest-press":"bench-press","close-grip-press":"bench-press","crush-press":"bench-press","dead-stop-press":"bench-press","decline-press":"bench-press","floor-press":"bench-press","fly-press-hybrid":"bench-press","guillotine-press":"bench-press","hex-press":"bench-press","isometric-squeeze-press":"bench-press","larsen-press":"bench-press","neutral-grip-bench-press":"bench-press","pause-bench":"bench-press","pin-press":"bench-press","plate-pinch-press":"bench-press","reverse-band-press":"bench-press","reverse-grip-press":"bench-press","single-arm-bench-press":"bench-press","one-arm-cable-press":"bench-press","single-arm-floor-press":"bench-press","spoto-press":"bench-press","svend-press":"bench-press","wide-grip-bench-press":"bench-press","wide-grip-decline-bench-press":"bench-press","behind-the-head-skullcrusher":"skullcrusher","bodyweight-triceps-extension":"skullcrusher","crossface-triceps-extension":"skullcrusher","decline-triceps-extension":"skullcrusher","ez-bar-reverse-grip-skullcrusher":"skullcrusher","floor-triceps-press":"skullcrusher","incline-skullcrusher":"skullcrusher","jm-press":"skullcrusher","single-arm-lying-triceps-extension":"skullcrusher","skullcrusher":"skullcrusher","tate-press":"skullcrusher","towel-triceps-extension":"skullcrusher","archer-pull-up":"pull-up","behind-the-neck-pull-up":"pull-up","clap-pull-up":"pull-up","mixed-grip-pull-up":"pull-up","neutral-grip-pull-up":"pull-up","one-arm-pull-up-negative":"pull-up","pull-up":"pull-up","pull-up-negative":"pull-up","scapular-pull-up":"pull-up","sternum-chin-up":"pull-up","typewriter-pull-up":"pull-up","ab-crunch-machine":"crunch","bicycle-crunch":"crunch","cross-body-crunch":"crunch","crunch":"crunch","heel-touch":"crunch","oblique-crunch":"crunch","side-jackknife":"crunch","stability-ball-crunch":"crunch","tuck-crunch":"crunch","cross-body-lateral-raise":"lateral-raise","incline-lateral-raise":"lateral-raise","iron-cross-raise":"lateral-raise","lateral-raise":"lateral-raise","lean-away-lateral-raise":"lateral-raise","lying-side-lateral-raise":"lateral-raise","seated-lateral-raise":"lateral-raise","single-arm-lateral-raise":"lateral-raise","cable-y-raise":"front-raise","front-raise":"front-raise","incline-front-raise":"front-raise","incline-shoulder-raise":"front-raise","lateral-to-front-raise":"front-raise","overhead-front-raise":"front-raise","scaption":"front-raise","standing-cable-y-raise":"front-raise","cable-crossover":"chest-fly","cable-iron-cross":"chest-fly","chest-fly":"chest-fly","crossbody-fly":"chest-fly","decline-fly":"chest-fly","incline-fly":"chest-fly","incline-fly-with-twist":"chest-fly","low-to-high-cable-crossover":"chest-fly","single-arm-cable-crossover":"chest-fly","single-arm-chest-fly":"chest-fly","supinated-fly":"chest-fly","farmer-carry":"farmer-carry","plate-pinch-hold":"farmer-carry","rickshaw-carry":"farmer-carry","curved-treadmill":"running","hill-sprints":"running","running":"running","shuttle-run":"running","sport-session":"running","sprints":"running","stair-run":"running","trail-run":"running","treadmill-run":"running","behind-the-neck-pulldown":"lat-pulldown","close-grip-lat-pulldown":"lat-pulldown","half-kneeling-1-arm-lat-pulldown":"lat-pulldown","high-row":"lat-pulldown","lat-pulldown":"lat-pulldown","reverse-grip-lat-pulldown":"lat-pulldown","single-arm-high-row":"lat-pulldown","single-arm-lat-pulldown":"lat-pulldown","triceps-pushdown":"triceps-pushdown","crossbody-cable-extension":"triceps-pushdown","kneeling-cable-triceps-extension":"triceps-pushdown","low-cable-triceps-extension":"triceps-pushdown","reverse-grip-pushdown":"triceps-pushdown","rope-triceps-pushaway":"triceps-pushdown","single-arm-cable-triceps-extension":"triceps-pushdown","triceps-extension-machine":"triceps-pushdown","straight-arm-pullover":"straight-arm-pullover","cable-pullover":"straight-arm-pullover","pullover-chest-focused":"straight-arm-pullover","decline-pullover":"straight-arm-pullover","front-raise-to-pullover":"straight-arm-pullover","kneeling-lat-pullover":"straight-arm-pullover","lat-prayer":"straight-arm-pullover","seated-row":"seated-row","low-row":"seated-row","single-arm-cable-row":"seated-row","romanian-deadlift":"romanian-deadlift","b-stance-rdl":"romanian-deadlift","bulgarian-rdl":"romanian-deadlift","deficit-romanian-deadlift":"romanian-deadlift","single-leg-rdl":"romanian-deadlift","stiff-leg-deadlift":"romanian-deadlift","wide-stance-stiff-leg-deadlift":"romanian-deadlift","bent-over-row":"bent-over-row","landmine-row":"bent-over-row","pendlay-row":"bent-over-row","reverse-grip-bent-over-row":"bent-over-row","seal-row":"bent-over-row","t-bar-row":"bent-over-row","yates-row":"bent-over-row","reverse-fly":"reverse-fly","lying-rear-delt-raise":"reverse-fly","band-pull-apart":"reverse-fly","bent-over-rear-delt-raise":"reverse-fly","reverse-fly-with-external-rotation":"reverse-fly","sled-reverse-fly":"reverse-fly","trap-3-raise":"reverse-fly","reverse-lunge":"reverse-lunge","curtsy-lunge":"reverse-lunge","dead-stop-lunge":"reverse-lunge","deficit-reverse-lunge":"reverse-lunge","front-foot-elevated-split-squat":"reverse-lunge","step-through-lunge":"reverse-lunge","walking":"walking","hiking":"walking","incline-treadmill-walk":"walking","stair-climber":"walking","weighted-vest-walk":"walking","backward-walk":"walking","rucking":"walking","preacher-curl":"preacher-curl","concentration-curl":"preacher-curl","preacher-hammer-curl":"preacher-curl","reverse-preacher-curl":"preacher-curl","single-arm-preacher-curl":"preacher-curl","spider-curl":"preacher-curl","zottman-preacher-curl":"preacher-curl","hanging-leg-raise":"hanging-leg-raise","captain-s-chair-knee-raise":"hanging-leg-raise","hanging-knee-raise":"hanging-leg-raise","toes-to-bar":"hanging-leg-raise","gorilla-chin-crunch":"hanging-leg-raise","hanging-windshield-wiper":"hanging-leg-raise","lying-leg-raise":"lying-leg-raise","dragon-flag":"lying-leg-raise","flutter-kick":"lying-leg-raise","reverse-crunch":"lying-leg-raise","v-up":"lying-leg-raise","lying-knee-tuck":"lying-leg-raise","single-arm-row":"single-arm-row","kroc-row":"single-arm-row","meadows-row":"single-arm-row","prone-incline-rear-delt-row":"single-arm-row","rear-delt-row":"single-arm-row","leg-extension":"leg-extension","single-leg-extension":"leg-extension","lying-leg-curl":"lying-leg-curl","kneeling-leg-curl-with-sliders":"lying-leg-curl","stability-ball-leg-curl":"lying-leg-curl","leg-press":"leg-press","single-leg-press":"leg-press","goblet-squat":"goblet-squat","heel-elevated-goblet-squat":"goblet-squat","landmine-squat":"goblet-squat","sumo-squat":"goblet-squat","slant-board-squat":"goblet-squat","bodyweight-squat":"bodyweight-squat","belt-squat":"bodyweight-squat","sissy-squat":"bodyweight-squat","spanish-squat":"bodyweight-squat","deep-squat-hold":"bodyweight-squat","front-squat":"front-squat","front-box-squat":"front-squat","zercher-squat":"front-squat","good-morning":"good-morning","banded-good-morning":"good-morning","seated-good-morning":"good-morning","shrug":"shrug","behind-the-back-shrug":"shrug","clean-shrug":"shrug","scapular-retraction-shrug":"shrug","snatch-shrug":"shrug","standing-calf-raise":"standing-calf-raise","fhl-calf-raise":"standing-calf-raise","single-leg-calf-raise":"standing-calf-raise","sit-up":"sit-up","decline-crunch":"sit-up","janda-sit-up":"sit-up","press-sit-up":"sit-up","otis-up":"sit-up","glute-bridge":"glute-bridge","frog-pump":"glute-bridge","single-leg-glute-bridge":"glute-bridge","stability-ball-hip-bridge":"glute-bridge","hip-thrust":"hip-thrust","kas-glute-bridge":"hip-thrust","single-leg-hip-thrust":"hip-thrust","hip-thrust-machine":"hip-thrust","cable-step-up":"step-up","patrick-step":"step-up","peterson-step-up":"step-up","poliquin-step-up":"step-up","step-up":"step-up","step-up-with-knee-drive":"step-up","plank":"plank","body-saw":"plank","plank-shoulder-tap":"plank","stir-the-pot":"plank","overhead-triceps-extension":"overhead-triceps-extension","dual-cable-triceps-extension":"overhead-triceps-extension","single-arm-overhead-triceps-extension":"overhead-triceps-extension","sled-triceps-extension":"overhead-triceps-extension","incline-curl":"incline-curl","incline-hammer-curl":"incline-curl","lying-curl":"incline-curl","seated-curl":"incline-curl","incline-press":"incline-bench-press","incline-cable-press":"incline-bench-press","neutral-grip-incline-press":"incline-bench-press","dip":"dip","chest-dip":"dip","ring-dip":"dip","pistol-squat":"pistol-squat","single-leg-box-squat":"pistol-squat","single-leg-squat":"pistol-squat","shrimp-squat":"pistol-squat","skater-squat":"pistol-squat","split-squat":"split-squat","atg-split-squat":"split-squat","kettlebell-swing":"kettlebell-swing","cable-pull-through":"kettlebell-swing","standing-hip-thrust":"kettlebell-swing","45-degree-hyperextension":"back-extension","back-extension":"back-extension","stability-ball-back-extension":"back-extension","glute-ham-raise":"nordic-curl","nordic-hamstring-curl":"nordic-curl","upright-row":"upright-row","single-arm-upright-row":"upright-row","high-pull":"high-pull","sumo-high-pull":"high-pull","hammer-curl":"hammer-curl","cross-body-hammer-curl":"hammer-curl","kickback":"kickback","cross-body-kickback":"kickback","chin-up":"chin-up","single-arm-chin-up":"chin-up","cuban-rotation":"external-rotation","external-rotation":"external-rotation","ab-wheel-rollout":"ab-wheel-rollout","stability-ball-rollout":"ab-wheel-rollout","suspension-fallout":"ab-wheel-rollout","pallof-press":"pallof-press","pallof-press-with-rotation":"pallof-press","cable-judo-flip":"woodchopper","cable-lift":"woodchopper","cable-woodchopper":"woodchopper","cable-crunch":"cable-crunch","cable-oblique-crunch":"cable-crunch","standing-cable-crunch":"cable-crunch","med-ball-twist":"russian-twist","russian-twist":"russian-twist","seated-bar-twist":"russian-twist","suitcase-carry":"suitcase-carry","suitcase-march":"suitcase-carry","side-plank":"side-plank","standing-abduction":"standing-abduction","l-sit":"l-sit","hanging-l-sit":"l-sit","behind-the-back-wrist-curl":"wrist-curl","finger-curl":"wrist-curl","reverse-wrist-curl":"wrist-curl","wrist-curl":"wrist-curl"}};</script>
 <script>(function(){
 "use strict";
 
@@ -3253,6 +3265,7 @@ function toTag(m, mv){
 
 var LS = { workouts:'p7v2.workouts', active:'p7v2.active', custom:'p7v2.custom', pending:'p7v2.pending', ui:'p7v2.ui',
            settings:'p7v2.settings', notes:'p7v2.notes', programs:'p7v2.programs', body:'p7v2.body' };
+function plN(n, w){ n=n||0; return n.toLocaleString()+' '+w+(n===1?'':'s'); }   /* v37.3: “1 set”, “2 sets” */
 function lsGet(k, d){ try{ var v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ return d; } }
 function lsSet(k, v){ try{ if(v==null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
 
@@ -5443,7 +5456,7 @@ function renderHome(){
   if(S.active){
     page.appendChild(h('div',{class:'hero live'},
       h('div',{class:'k',text:'Workout in progress'}), h('h2',{text:S.active.name}),
-      h('div',{class:'meta'}, h('span',{class:'js-elapsed mono'}), ' elapsed · ', doneSetCount(S.active)+' sets done'),
+      h('div',{class:'meta'}, h('span',{class:'js-elapsed mono'}), ' elapsed · ', plN(doneSetCount(S.active),'set')+' done'),
       h('div',{class:'row'}, h('button',{class:'btn primary',onclick:function(){ openWorkoutView(false); }},'Resume workout'))));
   } else {
     var nx=upNext();
@@ -7996,14 +8009,11 @@ function finishFirstRun(f, noTour){
    The layer sits on <body>, outside the page root, so redraws don't remove it.
    --------------------------------------------------------------------- */
 var tourEl=null, tourStep=0;
-function tourSteps(){
+function tourSteps(){   /* v37.3: three short stops */
   return [
-    {sel:'main .hero', t:'Today', d: isFreshEmpty(PROGRAM) ? 'Start here: pick a program (a starter, one the app builds for you, or your own). Every one can be edited later.' : 'Up next is today’s routine. Tap Start to see it, then begin. The app tells you what weight and reps to aim for.'},
-    {sel:'.nav .navbtn:nth-child(2)', t:'Program', d:'Your current block and its routines. Edit a routine, set your training days, or let the app build one for you.'},
-    {sel:'.nav .navbtn:nth-child(3)', t:'Analyze', d:'Progress per lift and sets per muscle, with plain-words coaching: when you’ve earned more weight, when a lift has stalled, and when to deload.'},
-    {sel:'.nav .navbtn:nth-child(4)', t:'History', d:'Every workout you log, with a calendar. Tap one to see or edit it.'},
-    {sel:'.nav .navbtn:nth-child(5)', t:'Exercises', d:'Over 600 exercises with how-to steps, the muscles they train, and your own history on each.'},
-    {sel:'.gearbtn', t:'Settings and help', d:'Units, rest timer, gyms and backup. Help has every term explained and this tour again. Look for ⓘ anywhere for a quick explanation.'}];
+    {sel:'main .hero', t:'Today', d: isFreshEmpty(PROGRAM) ? 'Start here. Pick a program and your next workout shows up on this card.' : 'Your next workout is here. Tap Start; the weight and reps to aim for are filled in.'},
+    {sel:'.nav', t:'Tabs', d:'Program to edit your block, Analyze for progress and coaching, History for past workouts, Exercises for how-tos.'},
+    {sel:'.gearbtn', t:'Settings and help', d:'Units, rest timer and backup. Tap ⓘ anywhere for a quick explanation.'}];
 }
 function startTour(){
   endTour(true); if(ui.tab!=='home'){ ui.tab='home'; saveUi(); render(); }
@@ -8050,41 +8060,30 @@ function openFirstRun(){
   firstRunEl=h('div',{class:'firstrun',role:'dialog','aria-modal':'true','aria-label':'Welcome'});
   root.appendChild(firstRunEl); drawFirstRun();
 }
-function drawFirstRun(){
+function drawFirstRun(){   /* v37.3: two short screens: units, then a program */
   var el=firstRunEl; if(!el) return; el.innerHTML='';
-  var dots=h('div',{class:'fr-dots','aria-hidden':'true'}, [0,1,2].map(function(i){ return h('i',{class:i===FR.step?'on':''}); }));
+  var dots=h('div',{class:'fr-dots','aria-hidden':'true'}, [0,1].map(function(i){ return h('i',{class:i===FR.step?'on':''}); }));
   var box=h('div',{class:'fr-box'}); el.appendChild(box);
   if(FR.step===0){
     box.appendChild(h('h1',{text:'Servin’ the Gains'}));
-    box.appendChild(h('p',{class:'fr-lead',text:'Log a set in a tap. Follow a written program. The app tells you when you’ve earned more weight and when a lift has stalled.'}));
-    box.appendChild(h('ul',{class:'fr-list'}, ['One-handed logging between sets','Progression rules built in: double progression and reps in reserve','Your log stays yours: export it and restore it any time'].map(function(t){ return h('li',{text:t}); })));
+    box.appendChild(h('p',{class:'fr-lead',text:'Two quick choices and you’re ready to train.'}));
+    box.appendChild(h('div',{class:'field'}, h('label',{text:'Weight units'}), h('div',{class:'seg',role:'group','aria-label':'Weight units'}, [['lb','Pounds (lb)'],['kg','Kilograms (kg)']].map(function(o){ return h('button',{type:'button','aria-pressed':String(FR.w===o[0]),onclick:function(){ FR.w=o[0]; drawFirstRun(); }}, o[1]); }))));
     box.appendChild(dots);
-    box.appendChild(h('div',{class:'fr-act'}, h('button',{class:'btn primary',onclick:function(){ FR.step=1; drawFirstRun(); }},'Get started'), h('button',{class:'btn ghost',onclick:function(){ finishFirstRun(null); }},'Skip')));
-    box.appendChild(h('button',{class:'btn soft block','data-restore':'1',onclick:function(){ finishFirstRun(null, true); ui.tab='settings'; saveUi(); render(); window.scrollTo(0,0); toast('Settings → Your data → Restore from backup'); }},'I already have a backup'));
-  } else if(FR.step===1){
-    box.appendChild(h('h2',{text:'Units and you'}));
-    box.appendChild(h('div',{class:'field'}, h('label',{text:'Weight'}), h('div',{class:'seg',role:'group','aria-label':'Weight units'}, [['lb','Pounds (lb)'],['kg','Kilograms (kg)']].map(function(o){ return h('button',{type:'button','aria-pressed':String(FR.w===o[0]),onclick:function(){ FR.w=o[0]; drawFirstRun(); }}, o[1]); }))));
-    box.appendChild(h('label',{class:'tog fr-explain'}, h('input',{type:'checkbox','data-fr-explain':'1',checked:explainOn()||null,onchange:function(e){ ST=Object.assign({}, ST, {explain:e.target.checked}); commitSettings(); }}),
-      h('span',null, h('b',{text:'Explain as I go'}), ' · a one-line hint under each section while you learn the app. Every ⓘ explains a term either way; turn it off in Settings → Help.')));
-    box.appendChild(h('p',{class:'note',text:'Optional. Used only for “How you compare” on Today, and kept private. You can change any of this in Settings.'}));
-    box.appendChild(h('div',{class:'field'}, h('label',{text:'Sex (for strength standards)'}), h('select',{'aria-label':'Sex',onchange:function(e){ FR.sex=e.target.value; }}, [['','Not set'],['male','Male'],['female','Female']].map(function(o){ return h('option',{value:o[0],selected:FR.sex===o[0]},o[1]); }))));
-    box.appendChild(h('div',{class:'field'}, h('label',{text:'Bodyweight ('+FR.w+')'}), h('input',{type:'text',inputmode:'decimal',placeholder:FR.w,value:FR.bw,'aria-label':'Bodyweight',oninput:function(e){ FR.bw=e.target.value; }})));
-    box.appendChild(dots);
-    box.appendChild(h('div',{class:'fr-act'}, h('button',{class:'btn primary',onclick:function(){
+    box.appendChild(h('div',{class:'fr-act'}, h('button',{class:'btn primary','data-fr':'next',onclick:function(){
       var u=Object.assign({}, ST.units||{}); var was=u.w; u.w=FR.w; var patch={units:u};
       if(FR.w!==was){ patch.wStep = FR.w==='kg' ? 2.5 : 5; patch.dbStep = FR.w==='kg' ? 2 : 5; }
-      var bw=num(FR.bw), pf=Object.assign({}, ST.profile||{}); pf.sex=FR.sex||null; if(bw>0) pf.bw=FR.w==='kg' ? bw*LB_PER_KG : bw; patch.profile=pf;
-      ST=Object.assign({}, ST, patch); savePref('settings'); FR.step=2; drawFirstRun(); }},'Next'), h('button',{class:'btn ghost',onclick:function(){ FR.step=0; drawFirstRun(); }},'Back')));
+      ST=Object.assign({}, ST, patch); savePref('settings'); FR.step=1; drawFirstRun(); }},'Next'), h('button',{class:'btn ghost',onclick:function(){ finishFirstRun(null); }},'Skip')));
+    box.appendChild(h('button',{class:'btn soft block','data-restore':'1',onclick:function(){ finishFirstRun(null, true); ui.tab='settings'; saveUi(); render(); window.scrollTo(0,0); toast('Settings → Your data → Restore from backup'); }},'I already have a backup'));
   } else {
     box.appendChild(h('h2',{text:'Pick a program'}));
-    box.appendChild(h('p',{class:'note',text:'A program is a block of routines. Pick one to start. Every one can be edited, and you can add more later from the Program tab.'}));
+    box.appendChild(h('p',{class:'note',text:'Every one can be edited later.'}));
     var ul=h('ul',{class:'picklist startpick fr-pick'});
     function row(id, title, info, fn){ ul.appendChild(h('li',{role:'option','data-pick':id,onclick:fn}, h('div',null, h('div',{class:'l1',text:title}), h('div',{class:'l2',text:info})))); }
     starterList().forEach(function(T){ row(T.id, T.name, T.info, function(){ finishFirstRun(starterTemplate(T.id)); }); });
     row('build','Build a week for me','Pick days and time; the app builds it from your gym.', function(){ finishFirstRun(buildWeek('ppl3', 60, 'hyp', 'My week')); });
     row('blank','Blank program','Three empty routines to fill in yourself.', function(){ var wk=spreadWeek(3); finishFirstRun(makeFolderObj('My program','','',[0,1,2].map(function(i){ return {id:rid('d'), name:'Workout '+String.fromCharCode(65+i), weekday:wk[i], desc:'', slots:[], warmOn:!!ST.warmDefault, coolOn:!!ST.coolDefault}; }),[],{})); });
     box.appendChild(ul); box.appendChild(dots);
-    box.appendChild(h('div',{class:'fr-act'}, h('button',{class:'btn ghost',onclick:function(){ FR.step=1; drawFirstRun(); }},'Back'), h('button',{class:'btn ghost',onclick:function(){ finishFirstRun(null); }},'Decide later')));
+    box.appendChild(h('div',{class:'fr-act'}, h('button',{class:'btn ghost',onclick:function(){ FR.step=0; drawFirstRun(); }},'Back'), h('button',{class:'btn ghost',onclick:function(){ finishFirstRun(null); }},'Decide later')));
   }
 }
 /* "New routine" opens a small menu: build it by hand, or let the app build one */
@@ -8522,6 +8521,7 @@ function openPreview(day){
 /* ---------------------------- WORKOUT ---------------------------- */
 function renderWorkout(){
   var page=h('main',{class:'page workout'});
+  if(S.active) guideWarmWorkout();   /* v37.1 */
   if(ui.edit) return renderRoutineEditor();
   if(!S.active || !ui.woOpen){
     var nx=upNext();
@@ -8557,7 +8557,7 @@ function renderWorkout(){
   if(!w.editingId){ var xg=xhint('goal'); if(xg) page.appendChild(xg); }
   if(!w.editingId && !ST.woTipDone && !finishedWorkouts().length){   /* v28.1: the first workout explains logging once */
     page.appendChild(h('div',{class:'card pad wotip','data-wotip':'1'}, h('b',{text:'Your first workout'}),
-      h('ul',null, h('li',{text:'Each row is a set, already filled in with what to aim for.'}), h('li',{text:'Tap a box to change it. Next on the reps box checks the set; the ✓ does the same.'}), h('li',{text:'The rest timer starts on its own when you check a set.'}), h('li',{text:'Finish at the top when you’re done. Tap a name for how-to and history.'})),
+      h('ul',null, h('li',{text:'Each row is a set, filled in with what to aim for. Tap ✓ when it’s done; rest starts on its own.'}), h('li',{text:'Tap Finish at the top when you’re done.'})),
       h('button',{class:'btn sm primary',onclick:function(){ ST=Object.assign({}, ST, {woTipDone:true}); savePref('settings'); var c=document.querySelector('[data-wotip]'); if(c) c.remove(); }},'Got it')));
   }
   if(w.deload) page.appendChild(deloadBanner({why:w.deload.why||''}, w.deload));
@@ -9534,7 +9534,7 @@ function allDonePrompt(s){
   w.doneAt=s.at||Date.now(); if(w.rest){ w.rest=null; refreshRestBar(); } touchActive();
   var n=0; (w.exercises||[]).forEach(function(ex){ n+=(ex.sets||[]).filter(function(x){ return x.done; }).length; });
   var body=h('div',{class:'alldone'}, h('p',{style:{margin:'0 0 6px'},text:'Every set is checked off.'}),
-    h('p',{class:'note',style:{margin:0},text:n+' sets in '+fmtMin(Math.max(0,w.doneAt-w.startedAt))+'. The clock is stopped. Finish to save this workout, or keep going to add more.'}));
+    h('p',{class:'note',style:{margin:0},text:plN(n,'set')+' in '+fmtMin(Math.max(0,w.doneAt-w.startedAt))+'. The clock is stopped. Finish to save this workout, or keep going to add more.'}));
   setTimeout(function(){
     if(!S.active || S.active!==w) return;
     openSheet('All sets done', body, [h('button',{class:'btn','data-ad':'keep',onclick:function(){ closeOverlay(); }},'Keep going'), h('button',{class:'btn primary','data-ad':'finish',onclick:function(){ openFinishSummary(); }},'Finish workout')]);
@@ -9821,7 +9821,7 @@ function openPicker(mode, target){
       if(mode==='swap'){ doSwap(target, m.id, eq||null); return; }
       if(mode==='pick'){ closeOverlay(); target.onPick(m.id); return; }
       var i=st.sel.indexOf(m.id); if(i>=0) st.sel.splice(i,1); else st.sel.push(m.id); draw(); foot(); }},
-      h('div',null, h('div',{class:'l1',text:m.name+(eq&&mode==='swap'?' · '+eq:'')}), h('div',{class:'l2',text:sub||moveSub(m)}), av? h('div',{class:'l2 avnote',text:'On this program’s avoid list. You can still use it.'}):null),
+      pickThumb(m.id), h('div',null, h('div',{class:'l1',text:m.name+(eq&&mode==='swap'?' · '+eq:'')}), h('div',{class:'l2',text:sub||moveSub(m)}), av? h('div',{class:'l2 avnote',text:'On this program’s avoid list. You can still use it.'}):null),
       counts[m.id]? h('span',{class:'cnt',text:counts[m.id]+'×'}):null,
       (mode==='add'||mode==='routine')? h('span',{class:'sel'}):null);
   }
@@ -10825,7 +10825,7 @@ function renderHistory(){
       var sec=h('div',{class:'wgrp'+(open?'':' folded')});
       var head=h('button',{class:'eyebrow mhead','aria-expanded':String(open),disabled:searching||null,onclick:function(){
         if(searching) return; var o=!isOpen(g.k); HF[g.k]=o; lsSet('p7v2.histfold',HF); sec.classList.toggle('folded',!o); head.setAttribute('aria-expanded',String(o)); }},
-        h('span',{class:'mlab',text:label}), h('span',{class:'mcount',text:g.items.length+' workout'+(g.items.length>1?'s':'')+' · '+sets.toLocaleString()+' sets'}),
+        h('span',{class:'mlab',text:label}), h('span',{class:'mcount',text:g.items.length+' workout'+(g.items.length>1?'s':'')+' · '+plN(sets,'set')}),
         searching ? null : h('span',{class:'mchev','aria-hidden':'true'}, icon('chev')));
       sec.appendChild(head);
       var body=h('div',{class:'mbody'});
@@ -10864,7 +10864,7 @@ function workoutCard(w){
   det.appendChild(h('summary',null,
     h('div',{class:'t'}, w.name, w.deload? h('span',{class:'tag deloadtag',title:'Deload week: not counted toward progression',text:'Deload'}):null, (function(){ var n=prCountByWid()[w.id]; return n ? h('span',{class:'hbadge pr','data-b':'pr'}, icon('crown'), n+' PR'+(n>1?'s':'')) : null; })(), (function(){ var b=timeBadge(w); return b ? h('span',{class:'hbadge '+b.cls,'data-b':'time',text:b.txt}) : null; })(), w.quality!=null? h('span',{class:'qdot',title:'Session quality',text:'Q'+w.quality}):null),
     h('div',{class:'d',text:fmtDate(w.date,{weekday:'short',month:'short',day:'numeric'})+' · '+fmtClock(w.realStart||w.startedAt)+(w.endedAt?' · '+fmtMin(w.endedAt-w.startedAt):'')+(w.pausedMs>=60000?' (paused '+fmtMin(w.pausedMs)+')':'')+(w.target && w.endedAt?' of '+w.target+' min':'')}),
-    h('div',{class:'s',html:sets+' sets'+(vol?'<br>'+Math.round(wOut(vol)).toLocaleString()+' '+wU():'')})));
+    h('div',{class:'s',html:plN(sets,'set')+(vol?'<br>'+Math.round(wOut(vol)).toLocaleString()+' '+wU():'')})));
   /* the body is built the first time the card opens: a year of history stays quick */
   function fill(){ built=true;
   var b=h('div',{class:'wb'});
@@ -11161,7 +11161,7 @@ function openStrongNames(){
     list.filter(function(b){ return !q || b.name.toLowerCase().indexOf(q)>=0 || mvName(b.id).toLowerCase().indexOf(q)>=0; }).forEach(function(b){
       box.appendChild(h('button',{class:'snrow',onclick:function(){ openRemap(b, function(){ list=strongNames(); draw(); }); }},
         h('span',{class:'sn-a'}, h('span',{class:'sn-s',text:b.name.trim()}), h('span',{class:'sn-to',text:'→ '+mvName(b.id)+' · '+b.eq})),
-        h('span',{class:'sn-c',text:b.sets.toLocaleString()+' sets'}), h('span',{class:'chev','aria-hidden':'true'}, icon('chev'))));
+        h('span',{class:'sn-c',text:plN(b.sets,'set')}), h('span',{class:'chev','aria-hidden':'true'}, icon('chev'))));
     });
   }
   draw();
@@ -11201,8 +11201,8 @@ function openRemap(b, after){
     go.disabled=true; go.textContent='Moving…';
     S.importing=true;
     remapStrong(b.name, target).then(function(r){ S.importing=false; render();
-      toast(r.sets.toLocaleString()+' sets now count as '+mvName(target.id)+' · '+target.eq); openStrongNames(); });
-  }},'Move '+b.sets.toLocaleString()+' sets');
+      toast(plN(r.sets,'set')+' now count'+(r.sets===1?'s':'')+' as '+mvName(target.id)+' · '+target.eq); openStrongNames(); });
+  }},'Move '+plN(b.sets,'set'));
   openSheet('Change what it counts as', body, [h('button',{class:'btn',onclick:function(){ openStrongNames(); }},'Back'), go]);
 }
 function openStrongImport(){
@@ -11239,7 +11239,7 @@ function openStrongImport(){
     if(P.partial.length) parts.push(P.partial.length.toLocaleString()+' already here but missing exercises you skipped');
     if(done) parts.push(done.toLocaleString()+' already complete');
     info.appendChild(h('div',{class:'card pad'},
-      h('div',{class:'st',style:{fontWeight:600},text:P.workouts.length.toLocaleString()+' workouts · '+P.sets.toLocaleString()+' sets'}),
+      h('div',{class:'st',style:{fontWeight:600},text:plN(P.workouts.length,'workout')+' · '+plN(P.sets,'set')}),
       h('div',{class:'note',text:fmtDate(dates[0],{month:'short',year:'numeric'})+' – '+fmtDate(dates[dates.length-1],{month:'short',year:'numeric'})+' · '+Object.keys(P.names).length+' different exercises'}),
       h('div',{class:'note',text:parts.join(' · ')+(P.bad?' · '+P.bad+' unreadable rows':'')})));
     go.disabled=!(P.fresh.length || P.partial.length);
@@ -13750,6 +13750,7 @@ function openMuscleList(mus){
 function openExSheet(mid, opts){
   opts=opts||{};
   var m=MV[mid]; if(!m) return;
+  guidePrefetch(mid);   /* v37.1 */
   /* v32.0: Overview opens first from the Exercises tab; History when you came from a workout or a PR (a session to look at) */
   exs.tab = opts.tab || ((opts.workoutId || opts.ex || opts.top || opts.rec) ? 'history' : 'overview');
   var cr = creditOf(mid, opts.slot) || (m.group==='Cardio' && m.cmus ? {primary:m.cmus.primary, secondary:m.cmus.secondary||[], cardio:true} : {primary:m.primary||null, secondary:m.secondary||[]});
@@ -13976,13 +13977,163 @@ function exChange(exps, metric){
   var txt=(d>0?'+':d<0?'−':'±')+(wt ? fmtWt(Math.abs(Math.round(d))) : fmtW(amtOut(metric, Math.abs(d))))+(wt?' '+wU():amtShort(metric));
   return {d:d, text:txt, label:wt ? 'Est. 1RM change, first to last' : 'Change, first to last'};
 }
+/* v37.0 (G4): 3D exercise guides. window.GUIDES (guides.js) lists the rendered guides and maps exercise ids to them.
+   The animated WebP is parsed once, each frame is wrapped as a standalone WebP and decoded through <img> (Safari's
+   createImageBitmap(Blob) is unreliable), then composited on a canvas with the file's blend and dispose flags.
+   If decoding fails the tile falls back to a plain <img> of the file; if the file will not load, the 2D drawing returns. */
+function guideFor(id){ var G=window.GUIDES; if(!G || !G.map || !id) return null; var k=G.map[id]; return k && G.list[k] ? Object.assign({id:k}, G.list[k]) : null; }
+function guideUrl(f){ return (window.GUIDES && GUIDES.base || 'guides/')+f; }
+function guidePhases(g){ var o=[]; (g.phases||[]).forEach(function(p){ if(o[o.length-1]!==p) o.push(p); }); if(o.length>1 && o[0]===o[o.length-1]) o.pop(); return o; }
+function webpFrames(buf){
+  var dv=new DataView(buf), u8=new Uint8Array(buf), str=function(o){ return String.fromCharCode(u8[o],u8[o+1],u8[o+2],u8[o+3]); }, u24=function(o){ return u8[o]|(u8[o+1]<<8)|(u8[o+2]<<16); };
+  if(buf.byteLength<20 || str(0)!=='RIFF' || str(8)!=='WEBP') throw new Error('not webp');
+  var o=12, W=0, H=0, out=[];
+  while(o+8<=buf.byteLength){
+    var id=str(o), sz=dv.getUint32(o+4,true), d=o+8;
+    if(id==='VP8X'){ W=u24(d+4)+1; H=u24(d+7)+1; }
+    else if(id==='ANMF'){
+      var f={x:u24(d)*2, y:u24(d+3)*2, w:u24(d+6)+1, h:u24(d+9)+1, dur:u24(d+12), noBlend:!!(u8[d+15]&2), dispose:!!(u8[d+15]&1), parts:[]};
+      var p=d+16, e=d+sz; while(p+8<=e){ var cid=str(p), cs=dv.getUint32(p+4,true); if(cid==='VP8L'||cid==='VP8 '||cid==='ALPH') f.parts.push({id:cid, data:u8.subarray(p, p+8+cs+(cs&1))}); p+=8+cs+(cs&1); }
+      out.push(f);
+    }
+    o=d+sz+(sz&1);
+  }
+  if(!out.length) throw new Error('no frames');
+  return {w:W, h:H, frames:out};
+}
+function webpFrameBlob(f){
+  var lossless=f.parts.some(function(p){ return p.id==='VP8L'; }), parts=[], len=4;
+  if(!lossless){ var x=new Uint8Array(18); x.set([86,80,56,88,10,0,0,0]); x[8]=f.parts.some(function(p){ return p.id==='ALPH'; })?16:0;
+    var w=f.w-1, hh=f.h-1; x[12]=w&255; x[13]=(w>>8)&255; x[14]=(w>>16)&255; x[15]=hh&255; x[16]=(hh>>8)&255; x[17]=(hh>>16)&255; parts.push(x); len+=18; }
+  f.parts.forEach(function(p){ if(lossless && p.id!=='VP8L') return; parts.push(p.data); len+=p.data.length; });
+  var hd=new Uint8Array(12); hd.set([82,73,70,70]); hd[4]=len&255; hd[5]=(len>>8)&255; hd[6]=(len>>16)&255; hd[7]=(len>>24)&255; hd.set([87,69,66,80],8);
+  return new Blob([hd].concat(parts), {type:'image/webp'});
+}
+function decodeBlob(bl){
+  return new Promise(function(res, rej){ var u=URL.createObjectURL(bl), im=new Image();
+    var done=function(ok){ return function(){ URL.revokeObjectURL(u); if(ok) res(im); else rej(new Error('decode')); }; };
+    im.onerror=done(false); im.src=u;
+    if(im.decode) im.decode().then(done(true), done(false)); else im.onload=done(true); });
+}
+/* v37.1: loading. One fetch, parse and frame-0 decode per guide, shared by the sheet (started when it opens, on any tab)
+   and the tile. Files also go into Cache Storage so a guide seen once (or prefetched for today's workout) loads offline. */
+var GUIDE_SPEED=1.15, GUIDE_CS='stg-guides-v2', GUIDE_CACHE={}, GUIDE_ORDER=[], GUIDE_WARM=null;
+function guideCaches(){ try{ return window.caches || null; }catch(e){ return null; } }
+(function(){ var cs=guideCaches(); if(cs) try{ cs.delete('stg-guides-v1').catch(function(){}); }catch(e){} })();   /* v37.2: the 2x files are retired */
+/* v37.2 layout A: one scale for every guide inside a tile sized for a typical guide; the few bigger ones shrink to fit */
+function guideSize(g){ var T=(window.GUIDES && GUIDES.tile)||600, s=Math.min(1, T/Math.max(g.w, g.h)); return [(100*g.w*s/T).toFixed(2)+'%', (100*g.h*s/T).toFixed(2)+'%']; }
+function guideBuf(url){
+  var cs=guideCaches();
+  var net=function(){ return fetch(url).then(function(r){ if(!r.ok) throw new Error('http '+r.status);
+    if(cs){ try{ var c=r.clone(); cs.open(GUIDE_CS).then(function(k){ return k.put(url, c); }).catch(function(){}); }catch(e){} }
+    return r.arrayBuffer(); }); };
+  if(!cs) return net();
+  return cs.open(GUIDE_CS).then(function(k){ return k.match(url); }).then(function(r){ return r ? r.arrayBuffer() : net(); }, net);
+}
+function guideLoad(g){
+  var p=GUIDE_CACHE[g.id];
+  if(p){ GUIDE_ORDER.splice(GUIDE_ORDER.indexOf(g.id),1); GUIDE_ORDER.push(g.id); return p; }
+  p=guideBuf(guideUrl(g.file)).then(function(buf){
+    var info; try{ info=webpFrames(buf); }catch(e){ return {bad:true}; }
+    if(info.frames.length!==g.durs.length) return {bad:true};
+    return decodeBlob(webpFrameBlob(info.frames[0])).then(function(im){ info.f0=im; return info; }, function(){ return {bad:true}; });
+  });
+  GUIDE_CACHE[g.id]=p; GUIDE_ORDER.push(g.id);
+  p.catch(function(){ if(GUIDE_CACHE[g.id]===p){ delete GUIDE_CACHE[g.id]; GUIDE_ORDER.splice(GUIDE_ORDER.indexOf(g.id),1); } });
+  while(GUIDE_ORDER.length>4) delete GUIDE_CACHE[GUIDE_ORDER.shift()];   /* a few parsed guides in memory; the rest stay in the caches */
+  return p;
+}
+function guideRM(){ return !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); }
+function guidePrefetch(exId){ var g=guideFor(exId); if(!g) return;
+  if(guideRM()){ var im=new Image(); im.src=guideUrl(g.still); return; }
+  guideLoad(g).catch(function(){}); }
+/* when a workout is open: fetch its exercises' guides into the caches, one at a time, in the background (files only, no decoding) */
+function guideWarmWorkout(){ var w=S.active; if(!w || !window.GUIDES || GUIDE_WARM===w.id) return; GUIDE_WARM=w.id;
+  var files=[]; (w.exercises||[]).forEach(function(ex){ var g=guideFor(ex.movementId); if(g){ var f=guideUrl(guideRM()?g.still:g.file); if(files.indexOf(f)<0) files.push(f); } });
+  var cs=guideCaches(), k=0;
+  (function next(){ if(k>=files.length || GUIDE_WARM!==w.id) return; var url=files[k++];
+    var go=function(){ var cached=false;   /* without Cache Storage (or if it refuses) a plain fetch still fills the browser cache */
+      var f=(cs ? cs.open(GUIDE_CS).then(function(c){ return c.match(url).then(function(r){ if(r){ cached=true; return; } return fetch(url).then(function(n){ cached=true; if(n.ok) return c.put(url, n); }); }); }) : Promise.reject())
+        .catch(function(){ if(!cached) return fetch(url); });
+      f.catch(function(){}).then(function(){ setTimeout(next, 150); }); };
+    if(window.requestIdleCallback) requestIdleCallback(go, {timeout:2000}); else setTimeout(go, 300); })();
+}
+/* players in open sheets; a sweep stops any whose tile has left the page */
+var GUIDE_LIVE=[], GUIDE_SWEEP=null;
+function guideTrack(p){ GUIDE_LIVE.push(p);
+  if(!GUIDE_SWEEP) GUIDE_SWEEP=setInterval(function(){ GUIDE_LIVE=GUIDE_LIVE.filter(function(q){ if(q.el.isConnected) return true; q.stop(); return false; }); if(!GUIDE_LIVE.length){ clearInterval(GUIDE_SWEEP); GUIDE_SWEEP=null; } }, 2000); }
+function guideTile(g, onFail, exName){
+  var RM=guideRM(), gs=guideSize(g);
+  var ph=guidePhases(g), cap=h('div',{class:'gcap',text:RM ? ph.join(' → ') : (g.phases[0]||'')});
+  var box=h('div',{class:'gbox'}), badge=h('span',{class:'gpause',text:'Paused'});
+  var tile=h('div',{class:'gtile'}, box, badge), wrap=h('div',{class:'guide3d'}, tile, cap);
+  var sw=gs[0], sh=gs[1];
+  var failed=false, fail=function(){ if(failed) return; failed=true; player.stop(); if(onFail) onFail(wrap); };
+  var cv=null, player={el:wrap, gen:0, timer:null, stop:function(){ player.gen++; clearTimeout(player.timer); player.timer=null; if(cv && !wrap.isConnected){ cv.width=0; cv.height=0; } }};
+  if(RM){
+    var st=h('img',{class:'gimg',alt:(exName||g.name)+' guide',src:guideUrl(g.still),style:{width:sw,height:sh},onerror:fail});
+    box.appendChild(st); return wrap;
+  }
+  tile.classList.add('gplay'); tile.setAttribute('role','button'); tile.setAttribute('tabindex','0'); tile.setAttribute('aria-pressed','false');
+  tile.setAttribute('aria-label','Pause '+(exName||g.name)+' guide');
+  cv=h('canvas',{class:'gimg',width:g.w,height:g.h,role:'img','aria-label':(exName||g.name)+' guide',style:{width:sw,height:sh}}); var cx=cv.getContext('2d');
+  var paused=false, i=0, drawn=false, info=null, pend=null, img=null;
+  box.appendChild(cv);
+  function visible(){ if(document.hidden) return false; var r=wrap.getBoundingClientRect(); return r.bottom>0 && r.top<(window.innerHeight||800) && r.width>0; }
+  function later(my, ms, fn){ clearTimeout(player.timer); player.timer=setTimeout(function(){ if(my!==player.gen) return; if(!wrap.isConnected){ player.stop(); return; }
+    if(!visible()){ later(my, 400, fn); return; } fn(); }, ms); }
+  function show(my, k, im){   /* composite frame k with the file's blend and dispose flags */
+    var f=info.frames[k];
+    if(k===0) cx.clearRect(0,0,cv.width,cv.height);
+    else if(pend) cx.clearRect(pend[0],pend[1],pend[2],pend[3]);
+    if(f.noBlend) cx.clearRect(f.x,f.y,f.w,f.h);
+    cx.drawImage(im, f.x, f.y);
+    pend=f.dispose ? [f.x,f.y,f.w,f.h] : null;
+    i=k; drawn=true; cap.textContent=g.phases[k]||'';
+    if(!paused) ahead(my, k);
+  }
+  function ahead(my, k){   /* decode the next frame while this one shows; the decode time comes out of this frame's wait */
+    var n=(k+1)%info.frames.length, t0=Date.now(), dur=(g.durs[k]||100)/GUIDE_SPEED;
+    var nx=n===0 && info.f0 ? Promise.resolve(info.f0) : decodeBlob(webpFrameBlob(info.frames[n]));
+    nx.then(function(im){ if(my!==player.gen) return; later(my, Math.max(0, dur-(Date.now()-t0)), function(){ show(my, n, im); }); },
+      function(){ if(my===player.gen) useImg(); });
+  }
+  function start(){ var my=player.gen;
+    guideLoad(g).then(function(x){ if(failed || my!==player.gen) return; if(!wrap.isConnected){ player.stop(); return; }
+      if(x.bad){ useImg(); return; } info=x; show(my, 0, info.f0); }, function(){ if(my===player.gen) fail(); }); }
+  function useImg(){   /* decode path failed: the browser plays the file itself (at the file's own speed) */
+    player.stop(); if(img) return; info=null; cv.remove();
+    img=h('img',{class:'gimg',alt:(exName||g.name)+' guide',src:guideUrl(paused?g.still:g.file),style:{width:sw,height:sh},onerror:fail}); box.appendChild(img);
+    t0=Date.now(); tick();
+  }
+  var t0=0, loop=g.durs.reduce(function(a,b){ return a+b; },0);
+  function tick(){ var my=player.gen; later(my, 250, function(){ if(!paused){ var e=(Date.now()-t0)%loop, k=0; while(k<g.durs.length-1 && e>=g.durs[k]){ e-=g.durs[k]; k++; } cap.textContent=g.phases[k]||''; } tick(); }); }
+  function toggle(){
+    paused=!paused; player.gen++; clearTimeout(player.timer);
+    tile.classList.toggle('gpaused', paused); tile.setAttribute('aria-pressed', String(paused));
+    if(img){ img.src=guideUrl(paused?g.still:g.file); if(paused) cap.textContent=g.phases[g.si]||''; else { t0=Date.now(); tick(); } return; }
+    if(!paused){ if(!drawn || !info) start(); else ahead(player.gen, i); }
+  }
+  tile.addEventListener('click', toggle);
+  tile.addEventListener('keydown', function(e){ if(e.repeat) return; if(e.key===' '||e.key==='Enter'){ e.preventDefault(); toggle(); } });
+  start();
+  guideTrack(player);
+  return wrap;
+}
+/* picker thumbnails: covered rows get the guide's still; the rest a blank of the same width so names line up */
+function pickThumb(id){ if(!window.GUIDES) return null; var g=guideFor(id);
+  return g ? h('img',{class:'gthumb',src:guideUrl(g.thumb),alt:'',loading:'lazy',decoding:'async',onerror:function(e){ e.target.style.visibility='hidden'; }}) : h('span',{class:'gthumb gnone','aria-hidden':'true'}); }
 function exAboutPane(m, cr){
   var wrap=h('div');
   wrap.appendChild(h('div',{class:'note',style:{marginBottom:'8px'},text:[m.group, SPLIT_LABEL[m.split], m.pattern, m.level? m.level.charAt(0).toUpperCase()+m.level.slice(1):null].filter(Boolean).join(' · ')}));
-  if(window.MOTION && MOTION.has(m.id)){
-    var bn=MOTION.baseOf(m.id), x=MOTION.build(m.id,{primary:cr.primary, secondary:cr.secondary, baseName:(bn && MV[bn]) ? MV[bn].name : ''});
-    if(x) wrap.appendChild(x);
-  }
+  function motion2D(){ if(!(window.MOTION && MOTION.has(m.id))) return null;
+    var bn=MOTION.baseOf(m.id); return MOTION.build(m.id,{primary:cr.primary, secondary:cr.secondary, baseName:(bn && MV[bn]) ? MV[bn].name : ''}); }
+  var gd=guideFor(m.id);
+  if(gd){   /* v37.0: the 3D guide replaces the 2D drawing; if its file will not load, the drawing comes back */
+    wrap.appendChild(guideTile(gd, function(gt){ var x=motion2D();
+      if(x && gt.parentNode) gt.parentNode.replaceChild(x, gt);
+      else { if(!m.guide && !(m.steps&&m.steps.length) && !x && gt.parentNode) gt.parentNode.appendChild(h('div',{class:'note',text:'No instructions for this exercise yet.'})); if(gt.parentNode) gt.parentNode.removeChild(gt); } }, m.name));
+  } else { var x=motion2D(); if(x) wrap.appendChild(x); }
   var tags=[]; if(m.kind && m.kind!=='Lift') tags.push(m.kind); (m.styles||[]).forEach(function(t){ tags.push(m.sub && m.sub[t] ? t+' · '+m.sub[t] : t); });
   if(tags.length) wrap.appendChild(h('div',{class:'chiprow',style:{margin:'0 0 8px'}}, tags.map(function(t){ return h('span',{class:'tag',text:t}); })));
   if(m.guide) wrap.appendChild(h('p',{class:'guide',style:{margin:'10px 0 0'},text:m.guide}));
@@ -13990,7 +14141,7 @@ function exAboutPane(m, cr){
   wrap.appendChild(h('dl',{class:'kv',style:{marginTop:'12px'}},
     h('dt',{text:'Equipment'}), h('dd',{text:m.equipment.join(', ')}),
     h('dt',{text:'Logged as'}), h('dd',{text:m.metric==='duration'?'Minutes':m.metric==='calories'?'Calories':'Weight × '+METRIC[m.metric||'reps'].noun})));
-  if(!m.guide && !(m.steps&&m.steps.length) && !(window.MOTION && MOTION.has(m.id))) wrap.appendChild(h('div',{class:'note',text:'No instructions for this exercise yet.'}));
+  if(!gd && !m.guide && !(m.steps&&m.steps.length) && !(window.MOTION && MOTION.has(m.id))) wrap.appendChild(h('div',{class:'note',text:'No instructions for this exercise yet.'}));
   return wrap;
 }
 function exMusclesPane(m, cr, opts){

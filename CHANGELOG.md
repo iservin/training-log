@@ -2,6 +2,18 @@
 
 Newest first. Versions before v28.2 are described in the project's older build logs.
 
+## v37.3 (2026-12-11)
+GitHub start page is a swipe-through tour (first visit only). Shorter first run: two welcome screens, three-stop tour, two-line first-workout tip. "1 set" instead of "1 sets".
+
+## v37.2 (2026-12-07)
+Guides re-rendered at 1.5× (files 28% smaller) in one square tile at one scale; bigger lifts shrink to fit.
+
+## v37.1 (2026-12-07)
+Guides load when an exercise opens, decode a frame ahead, play 1.15× faster; an open workout's guides download in the background and play offline.
+
+## v37.0 (2026-12-07)
+3D exercise guides replace the 2D drawing on the About tab for 379 exercises (tap to pause, still for reduced motion); small stills in the exercise picker.
+
 ## v36.2 (2026-12-06)
 New avatar head on the body map (curls, mustache, red headband); soles match the band.
 
